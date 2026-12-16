@@ -1,7 +1,35 @@
 {
   "source": "https://www.youtube.com/feeds/videos.xml?channel_id=UCHlSeJxRIXZWMARC2oMwmcQ",
-  "collectedAt": "2026-12-15T19:50:28.813Z",
+  "collectedAt": "2026-12-16T11:55:36.384Z",
   "candidates": [
+    {
+      "program": "2TV 생생정보",
+      "title": "AI안경 쓰고 2027 수능 수학 문제 풀어봤더니... [2TV 생생정보] KBS 261215 방송",
+      "description": "#AI안경 #AI커닝 #인공지능 #생생정보\n\n문제 풀이 과정까지 한번에! AI안경 쓰고 2027 수능 수학 문제 풀어봤더니... \n\n✔ 따뜻한 감동, 알찬 정보 KBS 교양 공식 채널 \n✔ 인간극장, 아침마당, 이웃집찰스, 2TV생생정보 등 KBS 대표 콘텐츠가 한 곳에 📺📲 \n✔ KBS교양 구독하기 ➡️ http://www.youtube.com/@KBSLife\nCopyright  ⓒ KBS. All rights reserved. 무단전재, 재배포 및 이용(AI 학습 포함) 금지 \n\n📢 영상 방송 시점에 따라 현 상황과 내용이 다소 다를 수 있습니다\n📢 비방 및 악성 댓글은 출연자 보호를 위해 운영자가 삭제할 수 있습니다",
+      "broadcastDate": "2026-12-15",
+      "ageDays": 1,
+      "published": "2026-12-16T10:45:06+00:00",
+      "videoId": "-r8pC1j2unE",
+      "url": "https://www.youtube.com/watch?v=-r8pC1j2unE",
+      "reviewReady": false,
+      "evergreen": false,
+      "maxAgeDays": 7,
+      "status": "needs-source"
+    },
+    {
+      "program": "2TV 생생정보",
+      "title": "오늘의 아르바이트는 딸기 농장 수확 알바! 알바해서 번 돈으로 화성 여행 알차게 즐기기 [2TV 생생정보] KBS 261215 방송",
+      "description": "#아르바이트 #서태훈 #알바 #화성여행 #생생정보\n\n오늘의 아르바이트는 딸기 농장 수확 알바! 알바해서 번 돈으로 화성 여행 알차게 즐기기 \n\n✔ 따뜻한 감동, 알찬 정보 KBS 교양 공식 채널 \n✔ 인간극장, 아침마당, 이웃집찰스, 2TV생생정보 등 KBS 대표 콘텐츠가 한 곳에 📺📲 \n✔ KBS교양 구독하기 ➡️ http://www.youtube.com/@KBSLife\nCopyright  ⓒ KBS. All rights reserved. 무단전재, 재배포 및 이용(AI 학습 포함) 금지 \n\n📢 영상 방송 시점에 따라 현 상황과 내용이 다소 다를 수 있습니다\n📢 비방 및 악성 댓글은 출연자 보호를 위해 운영자가 삭제할 수 있습니다",
+      "broadcastDate": "2026-12-15",
+      "ageDays": 1,
+      "published": "2026-12-16T10:30:36+00:00",
+      "videoId": "_B1uUYMSp9g",
+      "url": "https://www.youtube.com/watch?v=_B1uUYMSp9g",
+      "reviewReady": false,
+      "evergreen": false,
+      "maxAgeDays": 7,
+      "status": "needs-source"
+    },
     {
       "program": "2TV 생생정보",
       "title": "하루 최대 10만 개 생산! 추울수록 뜨거워지는 곳! 핫팩 제조 공장 24시 [2TV 생생정보] KBS 261214 방송",
