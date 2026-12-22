@@ -1,0 +1,81 @@
+/* Article calls to action. Leave prose links and related cards alone. */
+.life-article :is(.article-inline-button, .life-cta a) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: min(100%, 560px);
+  min-height: 68px;
+  margin: 26px auto 34px;
+  padding: 17px 48px;
+  border: 1px solid #bb1621;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #e32232, #c81020);
+  box-shadow: inset 0 1px 0 #ffffff45, 0 5px 0 #910d1e, 0 10px 18px #ac0f2229;
+  color: #fff;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-size: clamp(18px, 3.8vw, 22px);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.38;
+  text-decoration: none;
+  touch-action: manipulation;
+  animation: none;
+  transition: transform .16s ease-out, box-shadow .16s ease-out;
+}
+.life-article :is(.article-inline-button, .life-cta a)::after {
+  content: "";
+  position: absolute;
+  right: 26px;
+  width: .46em;
+  height: .46em;
+  border: solid currentColor;
+  border-width: 3px 3px 0 0;
+  transform: rotate(45deg);
+}
+.life-article :is(.article-inline-button, .life-cta a):focus-visible {
+  outline: 3px solid #17233b;
+  outline-offset: 7px;
+}
+.life-article :is(.article-inline-button, .life-cta a):hover {
+  background: linear-gradient(180deg, #d91b2a, #b80d1d);
+}
+@media (hover: hover) {
+  .life-article :is(.article-inline-button, .life-cta a):hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 #ffffff45, 0 7px 0 #910d1e, 0 14px 22px #ac0f2233;
+  }
+}
+.life-article :is(.article-inline-button, .life-cta a):active {
+  background: #b20e1d;
+  transform: translateY(4px);
+  box-shadow: inset 0 2px 4px #70091e40, 0 1px 0 #910d1e;
+}
+@media (max-width: 520px) {
+  .life-article :is(.article-inline-button, .life-cta a) {
+    min-height: 62px;
+    padding: 15px 35px 15px 20px;
+    border-radius: 13px;
+  }
+  .life-article :is(.article-inline-button, .life-cta a)::after {right: 18px}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .life-article :is(.article-inline-button, .life-cta a)::after {
+    animation: article-nudge 2.4s ease-in-out 2;
+  }
+  @keyframes article-nudge {
+    0%, 65%, 100% {transform: translateX(0) rotate(45deg)}
+    78% {transform: translateX(4px) rotate(45deg)}
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .life-article :is(.article-inline-button, .life-cta a):is(:hover, :active),
+  .life-article :is(.article-inline-button, .life-cta a) {
+    transition: none;
+    transform: none;
+  }
+}
