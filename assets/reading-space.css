@@ -1,7 +1,9 @@
 @media screen {
   #tvut-reader.with-bottom-banner {
-    height: var(--reader-height);
-    overflow-y: auto;
+    max-block-size: var(--reader-height) !important;
+    min-block-size: 0;
+    overflow-y: auto !important;
+    box-sizing: border-box;
     scroll-padding-block: 16px;
   }
   #tvut-reader.with-bottom-banner:focus-visible {

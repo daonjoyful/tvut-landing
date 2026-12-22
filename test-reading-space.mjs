@@ -6,10 +6,11 @@ for (const path of ['', 'review/', ...['amplaza','reallive','whatever','sixhour'
   const html=readFileSync(path+'index.html','utf8');
   assert.equal(html.match(/<script [^>]*adsbygoogle\.js[^>]*data-overlays="collapsed-bottom"/g)?.length,1,path);
   assert.equal(html.match(/data-ad-slot=/g)?.length,3);
-  assert.match(html, /<div id="tvut-reader">[\s\S]*<main[\s\S]*<\/footer><\/div>/);
+  assert.match(html, /<div id="tvut-reader"[^>]*>[\s\S]*<main[\s\S]*<\/footer><\/div>/);
   assert.match(html,/reading-space\.js/);
 }
 
+assert.match(readFileSync('assets/reading-space.css','utf8'), /max-block-size: var\(--reader-height\)/);
 const script=readFileSync('assets/reading-space.js','utf8');
 let tick, resize, change, limit;
 const anchor={nodeType:1,isConnected:true,matches:()=>true,
