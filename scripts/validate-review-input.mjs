@@ -1,9 +1,10 @@
 import fs from 'node:fs/promises';
+import {reviewProblems} from './review-quality.mjs';
 
 const file = process.argv[2];
 if (!file) throw new Error('Usage: node scripts/validate-review-input.mjs input.json');
 const item = JSON.parse(await fs.readFile(file, 'utf8'));
-const errors = [];
+const errors = reviewProblems(item);
 if (!item.title || item.title.length < 20 || item.title.length > 100) errors.push('title length');
 if (!/^20\d{2}-\d{2}-\d{2}$/.test(item.broadcastDate ?? '')) errors.push('broadcastDate');
 if (!item.officialUrl?.startsWith('https://program.kbs.co.kr/')) errors.push('officialUrl');
