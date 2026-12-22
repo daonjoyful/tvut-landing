@@ -142,7 +142,7 @@ export function renderArticle(data, preview = false) {
   const actionStyles = data.layoutVersion >= 2 && (preview || data.actionStyle === 'raised') &&
     (button || paras.includes('class="article-inline-button"'))
     ? '<link rel="stylesheet" href="/assets/article-actions.css?v=1">' : '';
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="${preview?'noindex,nofollow':'index,follow'}"><title>${escape(data.title)}</title><meta name="description" content="${escape(data.description)}"><meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.description)}"><meta property="og:image" content="${base}${escape(thumbnail || '/assets/tvut-main-square-v2.jpg')}"><meta property="og:url" content="${escape(url)}"><link rel="alternate" type="application/rss+xml" title="티벗 새 글" href="/rss.xml"><link rel="canonical" href="${escape(url)}"><link rel="stylesheet" href="/review.css">${data.layoutVersion>=2?'<link rel="stylesheet" href="/assets/life-article.css?v=4">':''}${actionStyles}${preview?'':'<script defer src="/assets/site-analytics.js?v=2"></script>'}</head><body><header class="review-header"><div class="review-wrap review-header-inner"><a class="review-brand" href="/">티벗 퀴즈 안내</a><nav class="review-nav"><a href="/review/">전체 리뷰</a></nav></div></header><main class="review-main review-wrap reading-page"><article class="review-article${data.layoutVersion>=2?' life-article':''}${data.slug==='tvut-app-install-guide'?' article-animated-actions':''}">${preview?'<p>관리자 미리보기 · 공개되지 않은 내용이 포함될 수 있습니다.</p>':''}<h1>${escape(data.title)}</h1>${cover}${summary}${paras}${data.layoutVersion>=2?'':'<div class="review-actions"><a class="review-button" href="/">티벗 설치·가입 안내</a></div>'}</article></main><footer class="review-footer"><div class="review-wrap"><a href="/">티벗 안내로 돌아가기</a></div></footer></body></html>`;
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="${preview?'noindex,nofollow':'index,follow'}"><title>${escape(data.title)}</title><meta name="description" content="${escape(data.description)}"><meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.description)}"><meta property="og:image" content="${base}${escape(thumbnail || '/assets/tvut-main-square-v2.jpg')}"><meta property="og:url" content="${escape(url)}"><link rel="alternate" type="application/rss+xml" title="티벗 새 글" href="/rss.xml"><link rel="canonical" href="${escape(url)}"><link rel="stylesheet" href="/review.css?v=broadcast-1">${data.layoutVersion>=2?'<link rel="stylesheet" href="/assets/life-article.css?v=4">':''}${actionStyles}${preview?'':'<script defer src="/assets/site-analytics.js?v=3"></script>'}</head><body><header class="review-header shared"><div class="review-wrap review-header-inner"><a class="review-brand" href="/">티벗 퀴즈 안내</a><nav class="review-nav" aria-label="방송과 글"><a href="/review/">방송 선택</a><a href="/review/notice/">정보 글</a></nav></div></header><main class="review-main review-wrap reading-page"><article class="review-article${data.layoutVersion>=2?' life-article':''}${data.slug==='tvut-app-install-guide'?' article-animated-actions':''}">${preview?'<p>관리자 미리보기 · 공개되지 않은 내용이 포함될 수 있습니다.</p>':''}<h1>${escape(data.title)}</h1>${cover}${summary}${paras}${data.layoutVersion>=2?'':'<div class="review-actions"><a class="review-button" href="/">티벗 설치·가입 안내</a></div>'}</article></main><footer class="review-footer"><div class="review-wrap"><a href="/">티벗 안내로 돌아가기</a></div></footer></body></html>`;
 }
 const articleCategories = [
   {id:'tvut',label:'티벗 설치·이용'}, {id:'amplaza',label:'아침마당'},
@@ -192,24 +192,24 @@ export function renderArticleIndex(rows, requestedCategory = '') {
     </li>`;
   }).join('');
   const title = selected ? selected.label+' 정보 글' : '최신 티벗·방송 정보 글';
-  const empty = category ? '이 카테고리에 발행된 글이 아직 없습니다.' : '아직 발행된 글이 없습니다.';
+  const empty = category==='reallive' ? '생생정보 전용 글을 준비하고 있습니다. 깜짝퀴즈 참여 방법은 방송 안내에서 확인하세요.' : category ? '이 카테고리에 발행된 글이 아직 없습니다.' : '아직 발행된 글이 없습니다.';
   return `<!doctype html><html lang="ko"><head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <title>${escape(title)} | 티벗 퀴즈 안내</title>
     <meta name="description" content="티벗과 방송 참여에 관한 최신 안내 글을 확인하세요.">
     <link rel="alternate" type="application/rss+xml" title="티벗 새 글" href="/rss.xml">
     <link rel="canonical" href="${base}/review/notice/">
-    <link rel="stylesheet" href="/assets/notice-list.css?v=1">
-    <script defer src="/assets/site-analytics.js?v=2"></script>
+    <link rel="stylesheet" href="/assets/notice-list.css?v=2">
+    <script defer src="/assets/site-analytics.js?v=3"></script>
   </head><body id="top">
     <header><div class="wrap bar">
-      <a class="brand" href="/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="1" y="4" width="30" height="23" rx="7" fill="currentColor"/><path d="M13 10.5 22 16l-9 5.5z" fill="white"/></svg>티벗 퀴즈 안내</a>
-      <a class="more" href="/review/">전체 리뷰 <span aria-hidden="true">→</span></a>
+      <a class="brand" href="/"><b aria-hidden="true">T</b>티벗 퀴즈 안내</a>
+      <a class="more" href="/review/">방송 선택 <span aria-hidden="true">→</span></a>
     </div></header>
     <main class="wrap">
       <h1>${escape(title)}</h1>
       <nav class="article-index-tabs" aria-label="정보 글 카테고리">${tabs}</nav>
-      ${items?'<ul class="article-index-list">'+items+'</ul>':'<div class="empty"><p>'+empty+'</p><a href="/review/notice/">전체 글 보기 →</a></div>'}
+      ${items?'<ul class="article-index-list">'+items+'</ul>':'<div class="empty"><p>'+empty+'</p>'+(category==='reallive'?'<a href="/review/reallive/">생생정보 깜짝퀴즈 안내 →</a> ':'')+'<a href="/review/notice/">전체 글 보기 →</a></div>'}
       <footer><a href="/">티벗 설치·퀴즈 참여 안내</a><a href="/review/">방송 리뷰 허브</a><a href="#top">맨 위로 ↑</a></footer>
     </main>
   </body></html>`;

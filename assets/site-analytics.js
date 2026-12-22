@@ -74,7 +74,7 @@
     else if (host === 'kbs.co.kr' || host.endsWith('.kbs.co.kr')) eventName = 'kbs_info_click';
     else if (url.origin === location.origin && url.pathname !== location.pathname) eventName = 'internal_guide_click';
     if (!eventName) return;
-    var position = link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : link.closest('.top-cta, #hero') ? 'top' : 'body';
+    var position = link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : link.closest('.top-cta, #hero') ? 'top' : link.closest('.articles, .selected-reading') ? 'featured' : 'body';
     window.gtag('event', eventName, {
       send_to: measurementId,
       link_text: (link.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 100),

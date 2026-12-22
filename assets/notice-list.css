@@ -25,7 +25,7 @@ header {background:white;border-bottom:1px solid var(--edge)}
 .bar,.brand,.more,footer {display:flex;align-items:center}
 .bar {min-height:68px;justify-content:space-between}
 .brand {gap:8px;font-size:1.15rem;font-weight:800;letter-spacing:-.045em}
-.brand svg {color:var(--accent)}
+
 .more {gap:8px;font-size:.9375rem;font-weight:600;color:#394d68}
 .more span {color:var(--accent);font-size:1.25rem}
 .bar a,footer a {padding-block:10px}
@@ -123,7 +123,7 @@ footer a:last-child {margin-left:auto}
   .wrap {width:min(100% - 32px,520px)}
   .bar {min-height:56px}
   .brand {font-size:1.05rem;gap:6px}
-  .brand svg {width:28px;height:28px}
+
   .more {font-size:.875rem;gap:4px}
   h1 {font-size:clamp(1.45rem,6.8vw,1.875rem);margin:25px 0 16px;text-wrap:balance}
   .article-index-tabs {margin-bottom:18px;gap:7px 6px}
@@ -150,3 +150,6 @@ footer a:last-child {margin-left:auto}
   .article-index-tabs a {font-size:.81rem;padding-inline:1px}
   .story-copy {padding:14px}
 }
+
+.brand b{background:linear-gradient(130deg,#455dff,#209995);border-radius:10px;color:white;display:grid;place-items:center;width:30px;height:30px;font:bold 20px Arial}
+.empty a{display:inline-block;padding:12px}

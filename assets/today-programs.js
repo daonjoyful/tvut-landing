@@ -1,4 +1,12 @@
 (() => {
+  function displayTitle(value,program) {
+    if(typeof value!=='string') return '';
+    const text=value.trim().replace(/^\*+\s*/, '');
+    const episode=text.match(/^(\d+회)\s*\.?$/);
+    if(episode) return episode[1]+(program==='sixhour'?' · 오늘 방송과 업체 정보 보기':' · 오늘 방송 정보 보기');
+    const unmatched=(text.match(/\]/g)||[]).length>(text.match(/\[/g)||[]).length;
+    return unmatched?text.replace(/\]$/, '').trim():text;
+  }
   const notice=document.getElementById('today-status');
   if(!notice) return;
   fetch('/api/today-programs',{headers:{accept:'application/json'}}).then(response=>{
@@ -11,7 +19,7 @@
     const [year,month,day]=data.date.split('-');
     notice.textContent=`${year}년 ${Number(month)}월 ${Number(day)}일 KBS 방송정보 기준 · 방송 예정 내용은 달라질 수 있습니다.`;
     document.querySelectorAll('[data-program-today]').forEach(el=>{
-      const text=data.items?.[el.dataset.programToday];
+      const text=displayTitle(data.items?.[el.dataset.programToday],el.dataset.programToday);
       el.textContent=text || '오늘 정보가 아직 확인되지 않았습니다.';
     });
     document.querySelectorAll('[data-today-link]').forEach(link=>{link.href=data.source;});
