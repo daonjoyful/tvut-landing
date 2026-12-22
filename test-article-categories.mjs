@@ -35,6 +35,7 @@ const html=renderBody(body);
 assert(html.includes('class="mobile-break"'));
 assert(html.includes(quote)&&html.includes('<strong>판매처에 물어보세요. 상품마다 조건이 다릅니다.</strong>'));
 assert(html.includes('>메인으로 이동하세요. 방송 안내</a>'));
+assert(renderBody(introduction+' 날짜와 프로그램 이름을 함께 적어 두면 다른 회차와 헷갈리지 않고 다음에 다시 찾아볼 수 있습니다.').includes('mobile-break'));
 assert.equal(renderBody(introduction),'<p>'+introduction+'</p>');
 assert(renderBody('#방송 #안내').includes('class="article-tags"'));
 assert(!renderBody('[버튼:홈페이지](https://tvut.3678dairy.com/)').includes('mobile-break'));

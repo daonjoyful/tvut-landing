@@ -16,7 +16,7 @@ assert.equal((home.match(/<img /g)||[]).length,8);
 assert(home.includes('href="/review/notice/tvut-app-install-guide/"'));
 const paths = home.match(/<nav class="quiz-paths"[^>]*>([\s\S]*?)<\/nav>/)[1];
 assert.deepEqual([...paths.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['/review/notice/tvut-quiz-participation-guide/','/review/notice/sixhour-quiz-entry/']);
-const install = home.match(/<div class="install-row">(.+?)<\/div>/)[1];
+const install = home.match(/<div class="install-row"[^>]*>(.+?)<\/div>/)[1];
 assert.match(install,/아침마당.*생생정보.*무엇이든 물어보세요.*tvut-app-install-guide/);
 assert.doesNotMatch(install,/내고향/);
 const entry=(program,description)=>'<p class="program_title">'+program+'</p><div class="program_desc_box">'+description+'</div>';
@@ -27,6 +27,8 @@ assert.equal(parsePrograms(entry('6시 내고향','*8689회.<br><업체 문의>'
 assert(home.includes('href="https://pf.kakao.com/_JkQbn"'));
 for (const group of shows) {
   const page = read('review/'+group+'/index.html');
+  assert(page.includes('broadcast-page show-'+group));
+  assert.equal((page.match(/class="program-symbol"/g)||[]).length,1);
   const firstAd = page.indexOf('data-ad-slot');
   const shortcuts = page.match(/class="related-cta top-cta">([\s\S]*?)<\/section>/)[1];
   assert(page.indexOf('class="selected-reading"')<firstAd);

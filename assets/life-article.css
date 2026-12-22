@@ -72,3 +72,21 @@
   .life-article .article-related-card span {min-width:0;word-break:keep-all;overflow-wrap:anywhere}
   .life-article .article-related-card img {width:32%;height:auto;flex:0 0 32%;aspect-ratio:16/9;object-fit:contain}
 }
+
+.life-article .article-related-card img{height:auto;aspect-ratio:16/9;object-fit:contain}
+.life-article .article-related-card:hover{border-color:#7b99cc;background:#f8fbff}
+.life-article .article-ad .ad-label{font:500 12px/1.5 sans-serif;color:#54657e;margin:0 0 8px}
+.life-article p.article-tags{word-break:normal;overflow-wrap:anywhere}
+.life-article a:focus-visible{outline:3px solid #2858ba;outline-offset:3px}
+@media(min-width:761px){
+  .life-article p,.life-article li{line-height:1.74;letter-spacing:-.018em;text-wrap:pretty}
+  .life-article h1{line-height:1.36;letter-spacing:-.05em}
+}
+@media(max-width:760px){
+  .life-article .article-related-card img{flex-basis:36%;width:36%}
+  .life-article .article-related-card span{line-height:1.53;letter-spacing:-.025em;text-wrap:pretty}
+  .life-article p.article-tags{font-size:14px;line-height:1.85}
+  .life-article .mobile-break{height:.72em}
+  .life-article .article-ad{margin-block:26px}
+  .life-article h2{border-left-color:#2e5ec6}
+}

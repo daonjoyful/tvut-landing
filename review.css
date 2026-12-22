@@ -20,7 +20,7 @@
 @media(max-width:760px){.program-landing .review-cover{width:min(100%,280px);margin:24px auto 28px}}
 .review-intro{margin:28px 0 30px;padding:24px 26px;border:1px solid #b7e6df;border-left:5px solid #16a394;border-radius:16px;background:linear-gradient(135deg,#effcf9,#f5fbff);color:var(--ink);font-size:17px!important;line-height:1.9;font-weight:500;white-space:pre-line;box-shadow:0 4px 18px rgba(22,163,148,.12)}
 .review-article.amplaza .review-intro{border-color:#f2c56b;border-left-color:#e9a72b;background:linear-gradient(135deg,#fffaf0,#fffdf8);box-shadow:0 4px 18px rgba(233,167,43,.12)}
-.review-article:has(a[href="/review/amplaza/"]) .review-intro{border-color:#f2c56b;border-left-color:#e9a72b;background:linear-gradient(135deg,#fffaf0,#fffdf8);box-shadow:0 4px 18px rgba(233,167,43,.12)}
+.review-article:not(.program-landing):has(a[href="/review/amplaza/"]) .review-intro{border-color:#f2c56b;border-left-color:#e9a72b;background:linear-gradient(135deg,#fffaf0,#fffdf8);box-shadow:0 4px 18px rgba(233,167,43,.12)}
 .review-article section p{margin:0 0 1.25em}
 .review-article section p+p{margin-top:1.25em}
 @media(max-width:760px){.review-intro{margin:22px 0 26px;padding:18px 17px;font-size:16px!important;line-height:1.85}.review-article section p{margin-bottom:1.15em}.review-article section p+p{margin-top:1.15em}}
@@ -35,7 +35,7 @@
 .review-grid.review-grid-four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .sixhour-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 .sixhour-shortcuts .review-button{justify-content:center;text-align:center;padding:12px 18px}
-.sixhour-toc{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0}.sixhour-toc a{padding:10px 16px;border:1px solid #cce2d5;border-radius:999px;color:#175b3e;background:#f1faf4;text-decoration:none;font-weight:700}
+.sixhour-toc{margin:28px 0}
 .sixhour-contact{padding:24px;border:1px solid #cce2d5;border-radius:16px;background:#f1faf4;margin:20px 0}.sixhour-phone{display:block;width:fit-content;font-size:clamp(24px,5vw,34px);font-weight:800;color:#175b3e;margin:8px 0 16px}.sixhour-contact p{margin:0!important}
 .sixhour-sources{font-size:14px}.sixhour-sources a{overflow-wrap:anywhere}.sixhour section[id]{scroll-margin-top:24px}
 .sixhour h1,.sixhour h2,.sixhour p,.sixhour li,.sixhour summary{word-break:keep-all;overflow-wrap:break-word}
@@ -101,3 +101,58 @@
 
 .broadcast-hub + .review-main .review-card{word-break:keep-all;overflow-wrap:anywhere}
 .broadcast-hub + .review-main .review-link{display:inline-flex;align-items:center;min-height:44px}
+
+/* One visual identity per program, independent of links in the page. */
+.show-amplaza{--show-ink:#934b04;--show-bg:#fff4e1;--show-edge:#df952a}
+.show-reallive{--show-ink:#2054bd;--show-bg:#ebf3ff;--show-edge:#4576d2}
+.show-whatever{--show-ink:#6739ac;--show-bg:#f3efff;--show-edge:#9260cf}
+.show-sixhour{--show-ink:#096b56;--show-bg:#e6f8f2;--show-edge:#1d9980}
+.program-symbol{box-sizing:border-box;width:42px;height:42px;flex:none;border-radius:14px;background:var(--t);stroke:var(--c);fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;padding:8px}
+.shared .review-brand{min-height:44px}
+.review-grid-four .review-card{position:relative;box-shadow:0 4px 16px #1d32520a;transition:border-color .18s}
+.review-grid-four .review-card:hover{border-color:var(--show-edge)}
+.review-grid-four .program-symbol{position:absolute;top:20px;right:20px}
+.review-grid-four .review-meta{color:var(--show-ink);font-size:14px;font-weight:700}
+.review-grid-four h2{padding-right:44px}
+.review-grid-four .review-card .review-link{padding-top:10px;color:#214da5}
+.review-grid-four .review-link::after{position:absolute;inset:0;content:"";border-radius:18px}
+.review-grid-four .review-link:focus-visible::after{outline:3px solid #265aba}
+.program-landing .eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:var(--show-ink);letter-spacing:-.02em}
+.program-landing .eyebrow .live-badge{display:inline-flex;margin:0 0 0 auto;background:var(--show-bg);color:var(--show-ink);font-size:14px;letter-spacing:-.03em}
+.broadcast-page .program-landing .review-intro{background:linear-gradient(110deg,var(--show-bg),#fff);border:1px solid #dde6f0;border-left:4px solid var(--show-edge);box-shadow:none;text-wrap:pretty}
+.program-landing section h2{border:0;border-radius:0;background:none;padding:0;margin-block:34px 15px;letter-spacing:-.045em}
+.program-landing section h2::after{display:none}
+.program-landing .review-button{justify-content:center;text-align:center;line-height:1.45;padding-block:11px}
+.program-landing .faq-list{gap:0;border-radius:16px;border:1px solid #dce5f2}
+.program-landing .faq-list details{padding:0 16px;border:0;background:none;border-radius:0}
+.program-landing .faq-list details+details{border-top:1px solid #e1e9f4}
+.program-landing .faq-list summary{display:flex;align-items:center;gap:10px;line-height:1.55;padding:14px 0;min-height:54px;list-style:none}
+.program-landing summary::-webkit-details-marker{display:none}
+.program-landing .faq-list summary::after{content:"+";color:#2856ba;margin-left:auto;font:22px Arial}
+.program-landing .faq-list details[open] summary{color:#214da5}
+.program-landing .faq-list details[open] summary::after{content:"−"}
+.program-landing .faq-list details p{padding-bottom:16px;margin:0!important;font-size:16px!important}
+.sixhour-toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sixhour-toc a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;font-size:16px;color:var(--show-ink);background:var(--show-bg);font-weight:700;border-radius:12px;text-decoration:none}
+.sixhour-toc a:hover{text-decoration:underline}
+.program-landing .article-link-grid a,.program-landing .article-link-grid a:nth-child(2){background:#fff;border:1px solid #dce5f2;box-shadow:0 4px 15px #1d32520a}
+.program-landing .article-link-grid a::after{color:#214da5;background:none;font-size:15px;padding:6px 0}
+.program-landing .article-link-grid span{font-size:15px}
+@media(max-width:760px){
+  .program-symbol{width:34px;height:34px;border-radius:11px;padding:6px}
+  .review-grid-four .review-card{padding:18px 18px 12px}
+  .program-landing .eyebrow .live-badge{padding:4px 8px;font-size:13px}
+  .program-landing h1{font-size:clamp(23px,6.4vw,28px);line-height:1.4;margin-top:13px}
+  .program-landing section h2{font-size:21px;line-height:1.45;text-wrap:pretty}
+  .program-landing section p,.program-landing li{line-height:1.8;text-wrap:pretty}
+  .program-landing .top-cta{margin-bottom:19px}
+  .sixhour-toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sixhour-toc a{padding:5px;font-size:15px}
+  .program-landing .article-link-grid{gap:10px}
+  .program-landing .article-link-grid a{padding:14px}
+}
+@media(max-width:370px){
+  .program-landing .eyebrow{font-size:14px;gap:5px}
+  .program-landing .top-cta .review-button{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.program-landing a,.program-landing a:hover{transition:none;transform:none}}

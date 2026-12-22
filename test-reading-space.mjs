@@ -9,8 +9,8 @@ for (const path of ['', 'review/', ...['amplaza','reallive','whatever','sixhour'
   assert.match(html, /<body class="google-anno-skip">/);
   assert.equal(html.match(/data-full-width-responsive="false"/g)?.length,3);
   assert.equal(html.match(/data-ad-format="horizontal"/g)?.length,2);
-  assert.match(html,/reading-space\.css\?v=4/);
-  assert.match(html,/reading-space\.js\?v=4/);
+  assert.match(html,/reading-space\.css\?v=6/);
+  assert.match(html,/reading-space\.js\?v=6/);
   assert.match(html, /<div id="tvut-reader"[^>]*>[\s\S]*<main[\s\S]*<\/footer><\/div>/);
   assert.match(html,/reading-space\.js/);
 }
@@ -43,7 +43,7 @@ const document={
 const window={scrollY:480,scrollTo(_,y){this.scrollY=y;},addEventListener(){},ResizeObserver:true,matchMedia:()=>mobile};
 let position='static';
 runInNewContext(script,{document,window,innerWidth:320,
-  getComputedStyle:item=>({position:item===anchor||item.parentElement?position:"fixed",paddingBottom:"115px"}),
+  getComputedStyle:item=>({position:item===anchor||item.parentElement?position:(item.querySelector?"static":"fixed"),paddingBottom:"115px"}),
   requestAnimationFrame:fn=>{tick=fn;return 1;},
   ResizeObserver:class {constructor(fn){resize=fn} observe(){} unobserve(){}},
   MutationObserver:class {constructor(fn){change=fn} observe(){}}
@@ -58,6 +58,11 @@ change([]);tick();
 assert.equal(limit,null);
 assert.equal(vars.get('--tvut-bottom-clearance'),'118px');
 delete pane.querySelector;
+const extraAd={offsetHeight:280,querySelector:()=>true};
+document.body.children=[pane,extraAd];
+change([]);tick();
+assert.equal(limit,null);
+extraAd.offsetHeight=0;
 change([]);tick();
 assert.equal(limit,'682px');
 mobile.matches=true;

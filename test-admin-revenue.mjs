@@ -54,6 +54,7 @@ assert.equal(partial.rows[0].views,null);
 assert.equal(partial.site.earnings,12);
 const article={title:'예시',description:'소개',slug:'sample',layoutVersion:3,body:'도입 문단\n\n## 제목\n\n본문입니다.\n\n## 다음\n\n끝',buttonLabel:'참여 안내',buttonUrl:'/'};
 const published=renderArticle(article);
+assert.match(published,/article-actions\.css/);
 assert.equal(published.match(/data-ad-slot=/g)?.length,1);
 assert(published.indexOf('본문입니다.')<published.indexOf('data-ad-slot'));
 assert.match(published,/data-overlays="collapsed-bottom"/);

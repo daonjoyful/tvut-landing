@@ -25,7 +25,7 @@ function readableParagraph(line) {
   const html = inlineText(line);
   const length = str => str.replace(/<[^>]*>/g,'').replace(/&(?:amp|lt|gt|quot|#39);/g,' ').length;
   const total = length(html);
-  if (total <= 105 || html.includes('article-inline-button')) return html;
+  if (total <= 80 || html.includes('article-inline-button')) return html;
   const tokens = /<a [^>]+>.*?<\/a>|<strong>.*?<\/strong>|“[^”]*”|‘[^’]*’|&quot;.*?&quot;|([다요죠까][.?!] +)/g;
   const result=[];
   let start=0, remaining=total;
@@ -38,7 +38,7 @@ function readableParagraph(line) {
     result.push(html.slice(start,end));
     start=end;
     remaining-=size;
-    if (remaining <= 100) break;
+    if (remaining <= 80) break;
   }
   if (!result.length) return html;
   result.push(html.slice(start));
@@ -128,7 +128,7 @@ export async function articleRestore(db,slug,version) {
 export async function articleHasRevision(db,slug) {
   return Boolean(await db.prepare('SELECT id FROM admin_article_revisions WHERE slug=? LIMIT 1').bind(slug).first());
 }
-const articleAdHead = '<link rel="stylesheet" href="/assets/reading-space.css?v=5"><script defer src="/assets/reading-space.js?v=5"></script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8725245499043064" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>';
+const articleAdHead = '<link rel="stylesheet" href="/assets/reading-space.css?v=6"><script defer src="/assets/reading-space.js?v=6"></script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8725245499043064" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>';
 function placeArticleAd(html) {
   const unit = '<div class="review-ad wrap article-ad" aria-label="광고"><p class="ad-label">광고</p><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-8725245499043064" data-ad-slot="6891660609" data-ad-format="horizontal" data-full-width-responsive="false"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>';
   // Keep lists, call-to-action buttons and related stories together.
@@ -151,11 +151,11 @@ export function renderArticle(data, preview = false) {
   const imageSrc=preview && thumbnail.startsWith('/media/article/') ? '/admin/article-image?id='+encodeURIComponent(thumbnail.split('/').pop()) : thumbnail;
   const cover=thumbnail ? '<figure class="review-cover article-cover"><img src="'+escape(imageSrc)+'" alt="'+escape(data.title)+' 안내용 이미지" width="1672" height="941" decoding="async">'+(data.layoutVersion===3?'':'<figcaption>이해를 돕기 위한 AI 생성 이미지</figcaption>')+'</figure>' : '';
   const url = base+'/review/notice/'+encodeURIComponent(data.slug)+'/';
-  // Keep existing publications unchanged. New saves carry the preview style into publication.
-  const actionStyles = data.layoutVersion >= 2 && (preview || data.actionStyle === 'raised') &&
+  // Use the same controls for legacy articles, new publications and previews.
+  const actionStyles = data.layoutVersion >= 2 &&
     (button || paras.includes('class="article-inline-button"'))
     ? '<link rel="stylesheet" href="/assets/article-actions.css?v=1">' : '';
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="${preview?'noindex,nofollow':'index,follow'}"><title>${escape(data.title)}</title><meta name="description" content="${escape(data.description)}"><meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.description)}"><meta property="og:image" content="${base}${escape(thumbnail || '/assets/tvut-main-square-v2.jpg')}"><meta property="og:url" content="${escape(url)}"><link rel="alternate" type="application/rss+xml" title="티벗 새 글" href="/rss.xml"><link rel="canonical" href="${escape(url)}"><link rel="stylesheet" href="/review.css?v=broadcast-1">${data.layoutVersion>=2?'<link rel="stylesheet" href="/assets/life-article.css?v=4">':''}${actionStyles}${preview?"":articleAdHead}${preview?'':'<script defer src="/assets/site-analytics.js?v=3"></script>'}</head><body${preview?'':' class="google-anno-skip"'}>${preview?'':'<div id="tvut-reader" role="region" aria-label="방송 정보 글">'}<header class="review-header shared"><div class="review-wrap review-header-inner"><a class="review-brand" href="/">티벗 퀴즈 안내</a><nav class="review-nav" aria-label="방송과 글"><a href="/review/">방송 선택</a><a href="/review/notice/">정보 글</a></nav></div></header><main class="review-main review-wrap reading-page"><article class="review-article${data.layoutVersion>=2?' life-article':''}${data.slug==='tvut-app-install-guide'?' article-animated-actions':''}">${preview?'<p>관리자 미리보기 · 공개되지 않은 내용이 포함될 수 있습니다.</p>':''}<h1>${escape(data.title)}</h1>${cover}${summary}${preview?paras:placeArticleAd(paras)}${data.layoutVersion>=2?'':'<div class="review-actions"><a class="review-button" href="/">티벗 설치·가입 안내</a></div>'}</article></main><footer class="review-footer"><div class="review-wrap"><a href="/">티벗 안내로 돌아가기</a></div></footer>${preview?'':'</div>'}</body></html>`;
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="${preview?'noindex,nofollow':'index,follow'}"><title>${escape(data.title)}</title><meta name="description" content="${escape(data.description)}"><meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.description)}"><meta property="og:image" content="${base}${escape(thumbnail || '/assets/tvut-main-square-v2.jpg')}"><meta property="og:url" content="${escape(url)}"><link rel="alternate" type="application/rss+xml" title="티벗 새 글" href="/rss.xml"><link rel="canonical" href="${escape(url)}"><link rel="stylesheet" href="/review.css?v=broadcast-2">${data.layoutVersion>=2?'<link rel="stylesheet" href="/assets/life-article.css?v=5">':''}${actionStyles}${preview?"":articleAdHead}${preview?'':'<script defer src="/assets/site-analytics.js?v=3"></script>'}</head><body${preview?'':' class="google-anno-skip"'}>${preview?'':'<div id="tvut-reader" role="region" aria-label="방송 정보 글">'}<header class="review-header shared"><div class="review-wrap review-header-inner"><a class="review-brand" href="/">티벗 퀴즈 안내</a><nav class="review-nav" aria-label="방송과 글"><a href="/review/">방송 선택</a><a href="/review/notice/">정보 글</a></nav></div></header><main class="review-main review-wrap reading-page"><article class="review-article${data.layoutVersion>=2?' life-article':''}${data.slug==='tvut-app-install-guide'?' article-animated-actions':''}">${preview?'<p>관리자 미리보기 · 공개되지 않은 내용이 포함될 수 있습니다.</p>':''}<h1>${escape(data.title)}</h1>${cover}${summary}${preview?paras:placeArticleAd(paras)}${data.layoutVersion>=2?'':'<div class="review-actions"><a class="review-button" href="/">티벗 설치·가입 안내</a></div>'}</article></main><footer class="review-footer"><div class="review-wrap"><a href="/">티벗 안내로 돌아가기</a></div></footer>${preview?'':'</div>'}</body></html>`;
 }
 const articleCategories = [
   {id:'tvut',label:'티벗 설치·이용'}, {id:'amplaza',label:'아침마당'},
@@ -212,7 +212,7 @@ export function renderArticleIndex(rows, requestedCategory = '') {
     <meta name="description" content="티벗과 방송 참여에 관한 최신 안내 글을 확인하세요.">
     <link rel="alternate" type="application/rss+xml" title="티벗 새 글" href="/rss.xml">
     <link rel="canonical" href="${base}/review/notice/">
-    <link rel="stylesheet" href="/assets/notice-list.css?v=2">
+    <link rel="stylesheet" href="/assets/notice-list.css?v=3">
     <script defer src="/assets/site-analytics.js?v=3"></script>
   </head><body id="top">
     <header><div class="wrap bar">
