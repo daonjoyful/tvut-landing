@@ -18,6 +18,16 @@ export function parsePrograms(html) {
     const raw=match[2].trim(), heading=raw.match(/^\s*<([^<>]{2,100})>/);
     let text=heading ? heading[1] : raw.split(/<br\s*\/?\s*>/i)[0].replace(/<[^>]*>/g,'');
     text=decode(text).replace(/[\r\n\t]+/g,' ').replace(/\s+/g,' ').trim().slice(0,90);
+    // On these two programmes the first line is often just an episode ID
+    // or a generic contact heading. Only use a labelled segment from KBS.
+    if(key==='sixhour' || key==='reallive') {
+      const episode = text.match(/(\d+)회/);
+      const lines = raw.split(/<br\s*\/?\s*>/i).slice(1);
+      const segment = lines.map(line=>decode(line.trim()).match(/^<\s*([가-힣0-9][^<>]{1,85})>/)?.[1]?.trim()).find(Boolean);
+      if(episode && segment && !/문의|연락처|참여 방법|전화번호/.test(segment)) {
+        text = episode[0]+' · '+segment;
+      }
+    }
     if(text) found[key]=text;
   }
   return found;
