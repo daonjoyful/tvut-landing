@@ -120,8 +120,7 @@
       "티벗 참여 안내 →",
       "생생정보",
       "생생정보 리뷰 보기 →",
-      "생생정보 깜짝퀴즈·방송 안내",
-      "2TV 생생정보 안내"
+      "생생정보 깜짝퀴즈·방송 안내"
     ],
     "sources": [
       "/",
@@ -129,8 +128,7 @@
       "/review/amplaza/",
       "/review/reallive/",
       "/review/sixhour/",
-      "/review/whatever/",
-      "/review/reallive/2026-08-04/"
+      "/review/whatever/"
     ]
   },
   {
@@ -362,8 +360,7 @@
       "/review/amplaza/",
       "/review/reallive/",
       "/review/sixhour/",
-      "/review/whatever/",
-      "/review/reallive/2026-08-04/"
+      "/review/whatever/"
     ]
   },
   {
@@ -1138,8 +1135,7 @@
       "티벗 설치·가입 방법",
       "카카오톡 채널 바로가기",
       "티벗 앱 설치·가입 안내",
-      "티벗 설치·가입 메인 안내로 이동",
-      "복지·건강·생활정보 보기"
+      "티벗 설치·가입 메인 안내로 이동"
     ],
     "sources": [
       "/ads/",
@@ -1147,8 +1143,7 @@
       "/review/amplaza/",
       "/review/reallive/",
       "/review/sixhour/",
-      "/review/whatever/",
-      "/review/reallive/2026-08-04/"
+      "/review/whatever/"
     ]
   },
   {
@@ -1952,69 +1947,6 @@
     ],
     "sources": [
       "/review/whatever/"
-    ]
-  },
-  {
-    "url": "https://as.daonenjoy.com/2025/02/kbs.html",
-    "labels": [
-      "KBS 방송 다시보기·티벗 안내"
-    ],
-    "sources": [
-      "/review/reallive/2026-08-04/"
-    ]
-  },
-  {
-    "url": "https://tvut.3678dairy.com/review/reallive/2026-08-04/#summary-1",
-    "labels": [
-      "오늘 소개된 장소와 핵심 정보"
-    ],
-    "sources": [
-      "/review/reallive/2026-08-04/"
-    ]
-  },
-  {
-    "url": "https://tvut.3678dairy.com/review/reallive/2026-08-04/#summary-2",
-    "labels": [
-      "방송에서 확인한 이용 정보"
-    ],
-    "sources": [
-      "/review/reallive/2026-08-04/"
-    ]
-  },
-  {
-    "url": "https://tvut.3678dairy.com/review/reallive/2026-08-04/#summary-3",
-    "labels": [
-      "생활에 참고할 내용"
-    ],
-    "sources": [
-      "/review/reallive/2026-08-04/"
-    ]
-  },
-  {
-    "url": "https://tvut.3678dairy.com/review/reallive/2026-08-04/#summary-4",
-    "labels": [
-      "시청자가 확인할 점"
-    ],
-    "sources": [
-      "/review/reallive/2026-08-04/"
-    ]
-  },
-  {
-    "url": "https://tvut.3678dairy.com/review/reallive/2026-08-04/#guide",
-    "labels": [
-      "방송 내용 확인 방법"
-    ],
-    "sources": [
-      "/review/reallive/2026-08-04/"
-    ]
-  },
-  {
-    "url": "https://tvut.3678dairy.com/review/reallive/2026-08-04/#tvut",
-    "labels": [
-      "티벗 앱과 방송 참여 방법"
-    ],
-    "sources": [
-      "/review/reallive/2026-08-04/"
     ]
   }
 ]
