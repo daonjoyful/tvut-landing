@@ -1,0 +1,11 @@
+@media screen {
+  #tvut-reader.with-bottom-banner {
+    height: var(--reader-height);
+    overflow-y: auto;
+    scroll-padding-block: 16px;
+  }
+  #tvut-reader.with-bottom-banner:focus-visible {
+    outline: 2px solid #2452bd;
+    outline-offset: -2px;
+  }
+}
