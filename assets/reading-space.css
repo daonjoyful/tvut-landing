@@ -1,4 +1,25 @@
 @media screen {
+  /* Only collapse a manual slot after AdSense confirms that it is empty. */
+  #tvut-reader :is(.ad-section, .review-ad):has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
+    display: none;
+  }
+  #tvut-reader :is(.ad-section, .review-ad) {
+    min-height: 0;
+    min-width: 0;
+    text-align: center;
+  }
+  @media (max-width: 740px) {
+    #tvut-reader :is(.ad-section, .review-ad) {
+      margin-block: 20px;
+      padding-block: 10px 14px;
+    }
+    #tvut-reader :is(.ad-section, .review-ad) > .ad-label {
+      margin: 0 0 6px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #596980;
+    }
+  }
   #tvut-reader.with-bottom-banner {
     max-block-size: var(--reader-height) !important;
     min-block-size: 0;

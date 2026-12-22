@@ -6,11 +6,24 @@ for (const path of ['', 'review/', ...['amplaza','reallive','whatever','sixhour'
   const html=readFileSync(path+'index.html','utf8');
   assert.equal(html.match(/<script [^>]*adsbygoogle\.js[^>]*data-overlays="collapsed-bottom"/g)?.length,1,path);
   assert.equal(html.match(/data-ad-slot=/g)?.length,3);
+  assert.match(html, /<body class="google-anno-skip">/);
+  assert.equal(html.match(/data-full-width-responsive="false"/g)?.length,3);
+  assert.equal(html.match(/data-ad-format="horizontal"/g)?.length,2);
+  assert.match(html,/reading-space\.css\?v=3/);
   assert.match(html, /<div id="tvut-reader"[^>]*>[\s\S]*<main[\s\S]*<\/footer><\/div>/);
   assert.match(html,/reading-space\.js/);
 }
 
 assert.match(readFileSync('assets/reading-space.css','utf8'), /max-block-size: var\(--reader-height\)/);
+assert.match(readFileSync('assets/reading-space.css','utf8'), /:has\(> ins\.adsbygoogle\[data-ad-status="unfilled"\]\)\s*\{\s*display: none;/);
+const cards = [...readFileSync('index.html','utf8').matchAll(/<nav class="broadcast-card"[^>]*>([\s\S]*?)<\/nav>/g)];
+assert.equal(cards.length,4);
+for (const [,card] of cards) {
+  const summary = card.match(/<a class="broadcast-summary" [^>]*data-today-link[^>]*>([\s\S]*?)<\/a>/)[1];
+  assert.match(summary, /<h3 [^>]+>.+<\/h3>[\s\S]*data-program-today=/);
+  assert.equal(card.match(/<a /g).length,3);
+  assert.doesNotMatch(card,/adsbygoogle/);
+}
 const script=readFileSync('assets/reading-space.js','utf8');
 let tick, resize, change, limit;
 const anchor={nodeType:1,isConnected:true,matches:()=>true,
