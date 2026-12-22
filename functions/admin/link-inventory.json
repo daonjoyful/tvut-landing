@@ -79,8 +79,7 @@
       "티벗 참여 안내 →",
       "아침마당",
       "아침마당 리뷰 보기 →",
-      "아침마당 티벗 퀴즈 참여 안내",
-      "?꾩묠留덈떦 ?덈궡"
+      "아침마당 티벗 퀴즈 참여 안내"
     ],
     "sources": [
       "/",
@@ -88,8 +87,7 @@
       "/review/amplaza/",
       "/review/reallive/",
       "/review/sixhour/",
-      "/review/whatever/",
-      "/review/amplaza/2026-08-11/"
+      "/review/whatever/"
     ]
   },
   {
@@ -355,8 +353,7 @@
     "labels": [
       "방송 리뷰 허브 보기 →",
       "전체 리뷰",
-      "전체 방송 리뷰",
-      "?꾩껜 由щ럭"
+      "전체 방송 리뷰"
     ],
     "sources": [
       "/",
@@ -366,7 +363,6 @@
       "/review/reallive/",
       "/review/sixhour/",
       "/review/whatever/",
-      "/review/amplaza/2026-08-11/",
       "/review/reallive/2026-08-04/"
     ]
   },
@@ -1143,8 +1139,6 @@
       "카카오톡 채널 바로가기",
       "티벗 앱 설치·가입 안내",
       "티벗 설치·가입 메인 안내로 이동",
-      "?곕쿁 ?댁쫰 ?덈궡",
-      "蹂듭?쨌嫄닿컯쨌?앺솢?뺣낫 蹂닿린",
       "복지·건강·생활정보 보기"
     ],
     "sources": [
@@ -1154,7 +1148,6 @@
       "/review/reallive/",
       "/review/sixhour/",
       "/review/whatever/",
-      "/review/amplaza/2026-08-11/",
       "/review/reallive/2026-08-04/"
     ]
   },
@@ -1964,57 +1957,10 @@
   {
     "url": "https://as.daonenjoy.com/2025/02/kbs.html",
     "labels": [
-      "KBS 諛⑹넚 ?ㅼ떆蹂닿린쨌?곕쿁 ?덈궡",
       "KBS 방송 다시보기·티벗 안내"
     ],
     "sources": [
-      "/review/amplaza/2026-08-11/",
       "/review/reallive/2026-08-04/"
-    ]
-  },
-  {
-    "url": "https://tvut.3678dairy.com/review/amplaza/2026-08-11/#summary-1",
-    "labels": [
-      "88?꾩깮 異쒖뿰?먮뱾???깆옣怨?諛⑹넚 二쇱젣"
-    ],
-    "sources": [
-      "/review/amplaza/2026-08-11/"
-    ]
-  },
-  {
-    "url": "https://tvut.3678dairy.com/review/amplaza/2026-08-11/#summary-2",
-    "labels": [
-      "1988???쒖슱?щ┝?쎄낵 ?ы쉶 蹂?붿뿉 ???湲곗뼲"
-    ],
-    "sources": [
-      "/review/amplaza/2026-08-11/"
-    ]
-  },
-  {
-    "url": "https://tvut.3678dairy.com/review/amplaza/2026-08-11/#summary-4",
-    "labels": [
-      "?ㅼ닔?꾧낵 ?띿쑄?붽? ?ㅻ젮以 ?곕퇃? ?몄깮 ?좏깮"
-    ],
-    "sources": [
-      "/review/amplaza/2026-08-11/"
-    ]
-  },
-  {
-    "url": "https://tvut.3678dairy.com/review/amplaza/2026-08-11/#guide",
-    "labels": [
-      "諛⑹넚 ?댁슜 ?뺤씤 諛⑸쾿"
-    ],
-    "sources": [
-      "/review/amplaza/2026-08-11/"
-    ]
-  },
-  {
-    "url": "https://tvut.3678dairy.com/review/amplaza/2026-08-11/#tvut",
-    "labels": [
-      "?곕쿁 ?깃낵 諛⑹넚 李몄뿬 諛⑸쾿"
-    ],
-    "sources": [
-      "/review/amplaza/2026-08-11/"
     ]
   },
   {
