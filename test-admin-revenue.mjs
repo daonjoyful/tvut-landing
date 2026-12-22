@@ -14,6 +14,7 @@ const entries=['sample','zero','unknown'].map(slug=>({url:'/review/notice/'+slug
 const connection=JSON.stringify({client_id:'sample',client_secret:'sample',refresh_token:'sample'});
 const env={TVUT_GA_CREDENTIALS:connection,TVUT_ADSENSE_CREDENTIALS:connection};
 const request=async(input,options)=>{
+  assert.equal(options.redirect,'manual');
   const url=new URL(input);
   if(url.hostname==='oauth2.googleapis.com')return Response.json({access_token:'temporary'});
   if(url.hostname==='analyticsdata.googleapis.com'){

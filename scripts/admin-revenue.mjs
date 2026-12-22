@@ -20,7 +20,8 @@ export function publicPath(value) {
   } catch {return null;}
 }
 async function json(request,url,options) {
-  const response=await request(url,{...options,redirect:'error',signal:AbortSignal.timeout(10000)});
+  // Workers supports manual redirects. Reject any 3xx below without forwarding credentials.
+  const response=await request(url,{...options,redirect:'manual',signal:AbortSignal.timeout(10000)});
   if (!response.ok) throw Error('report unavailable');
   return response.json();
 }
