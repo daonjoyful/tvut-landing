@@ -128,7 +128,7 @@ export async function articleRestore(db,slug,version) {
 export async function articleHasRevision(db,slug) {
   return Boolean(await db.prepare('SELECT id FROM admin_article_revisions WHERE slug=? LIMIT 1').bind(slug).first());
 }
-const articleAdHead = '<link rel="stylesheet" href="/assets/reading-space.css?v=4"><script defer src="/assets/reading-space.js?v=4"></script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8725245499043064" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>';
+const articleAdHead = '<link rel="stylesheet" href="/assets/reading-space.css?v=5"><script defer src="/assets/reading-space.js?v=5"></script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8725245499043064" data-overlays="collapsed-bottom" crossorigin="anonymous"></script>';
 function placeArticleAd(html) {
   const unit = '<div class="review-ad wrap article-ad" aria-label="광고"><p class="ad-label">광고</p><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-8725245499043064" data-ad-slot="6891660609" data-ad-format="horizontal" data-full-width-responsive="false"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>';
   // Keep lists, call-to-action buttons and related stories together.

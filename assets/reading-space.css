@@ -1,12 +1,10 @@
 @media screen {
-  @media (max-width: 1000px), (pointer: coarse) {
-    html {
-      scroll-padding-block-end: calc(var(--tvut-bottom-clearance, 0px) + 16px);
-    }
-    /* Count bottom padding already reserved by the ad provider only once. */
-    #tvut-reader {
-      padding-block-end: max(0px, var(--tvut-bottom-clearance, 0px) - var(--tvut-existing-inset, 0px));
-    }
+  html[style*="--tvut-bottom-clearance"] {
+    scroll-padding-block-end: calc(var(--tvut-bottom-clearance, 0px) + 16px);
+  }
+  /* Count bottom padding already reserved by the ad provider only once. */
+  html[style*="--tvut-bottom-clearance"] #tvut-reader {
+    padding-block-end: max(0px, var(--tvut-bottom-clearance, 0px) - var(--tvut-existing-inset, 0px));
   }
   /* Only collapse a manual slot after AdSense confirms that it is empty. */
   #tvut-reader :is(.ad-section, .review-ad):has(> ins.adsbygoogle[data-ad-status="unfilled"]) {

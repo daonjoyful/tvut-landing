@@ -45,7 +45,9 @@
         space = Math.max(space, bottomSpace(el, height));
       }
     }
-    const usePane = space > 0 && !mobile.matches;
+    // Auto ads may appear after the article wrapper. Keep them in the same
+    // scrolling document as the article so they do not stay above the anchor.
+    const usePane = space > 0 && !mobile.matches && !pane.querySelector?.('.article-ad');
     const inset = space && !usePane ? parseFloat(getComputedStyle(document.body).paddingBottom) || 0 : 0;
     if (space === reserved && usePane === usingPane && inset === lastInset && (!space || height === lastHeight)) return;
     lastInset = inset;
