@@ -15,3 +15,60 @@
 .life-article .article-related-card img{display:block;flex:0 0 140px;width:140px;height:90px;object-fit:cover;border-radius:9px}
 .life-article .article-related-card span{font-size:16px;font-weight:700;line-height:1.5}
 @media(max-width:600px){.life-article .article-related-card{gap:12px;padding:10px}.life-article .article-related-card img{flex-basis:100px;width:100px;height:70px}.life-article .article-related-card span{font-size:15px}}
+
+.reading-page .life-article {margin-inline:auto;overflow-wrap:anywhere}
+.life-article :is(h1,h2,h3) {word-break:keep-all;text-wrap:balance}
+.life-article .mobile-break {display:none}
+.life-article p.article-tags {
+  border-top:1px solid #dfe5ee;
+  padding-top:20px;
+  margin-top:32px;
+  color:#52627a;
+  font-size:.93rem;
+  line-height:1.95;
+  word-spacing:.2em;
+}
+.life-article p a:not(.article-inline-button,.life-cta a) {
+  color:#174db0;
+  text-underline-offset:.18em;
+  text-decoration-thickness:1px;
+}
+@media(max-width:760px) {
+  .review-header:has(+ .reading-page) {padding:0}
+  .review-header:has(+ .reading-page) .review-header-inner {
+    flex-direction:row;
+    align-items:center;
+    gap:8px;
+    min-height:58px;
+  }
+  .review-header:has(+ .reading-page) a {padding-block:10px}
+  .reading-page {padding:24px 0 8px;width:min(100% - 36px,620px)}
+  .life-article h1 {
+    font-size:clamp(1.45rem,6.35vw,1.85rem);
+    letter-spacing:-.045em;
+    line-height:1.42;
+    margin:0 0 18px;
+  }
+  .life-article h2 {
+    font-size:1.29rem;
+    letter-spacing:-.035em;
+    line-height:1.48;
+    margin:36px 0 16px;
+    padding:4px 0 4px 12px;
+    border-left-width:4px;
+    text-wrap:pretty;
+  }
+  .life-article h3 {font-size:1.14rem;line-height:1.56;margin:26px 0 10px;text-wrap:pretty}
+  .life-article .article-cover {border-radius:12px;margin:18px 0 22px}
+  .life-article p,.life-article li {
+    font-size:1.0625rem;
+    line-height:1.8;
+    letter-spacing:-.018em;
+    text-wrap:pretty;
+  }
+  .life-article p {margin:0 0 1.14em}
+  .life-article .mobile-break {display:block;height:.84em}
+  .life-article .article-related-card {min-width:0;gap:12px}
+  .life-article .article-related-card span {min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+  .life-article .article-related-card img {width:32%;height:auto;flex:0 0 32%;aspect-ratio:16/9;object-fit:contain}
+}

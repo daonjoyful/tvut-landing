@@ -20,9 +20,38 @@ export function articleData(form) {
 function inlineText(text) {
   return escape(text).replace(/\[버튼:([^\]\n]+)\]\((https:\/\/[^\s)\\]+|\/(?!\/)[^\s)\\]*)\)/g, '<a class="article-inline-button" href="$2" rel="noopener noreferrer">$1</a>').replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)\\]+|\/(?!\/)[^\s)\\]*)\)/g, '<a href="$2" rel="noopener noreferrer">$1</a>').replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>');
 }
+// Only add a visual break at a complete sentence. Links, quotes and emphasis stay intact.
+function readableParagraph(line) {
+  const html = inlineText(line);
+  const length = str => str.replace(/<[^>]*>/g,'').replace(/&(?:amp|lt|gt|quot|#39);/g,' ').length;
+  const total = length(html);
+  if (total <= 105 || html.includes('article-inline-button')) return html;
+  const tokens = /<a [^>]+>.*?<\/a>|<strong>.*?<\/strong>|“[^”]*”|‘[^’]*’|&quot;.*?&quot;|([다요죠까][.?!] +)/g;
+  const result=[];
+  let start=0, remaining=total;
+  for (const match of html.matchAll(tokens)) {
+    if (!match[1]) continue;
+    const end=match.index+match[0].length;
+    const size=length(html.slice(start,end));
+    if (size < 20) continue;
+    if (remaining-size < 24) break;
+    result.push(html.slice(start,end));
+    start=end;
+    remaining-=size;
+    if (remaining <= 100) break;
+  }
+  if (!result.length) return html;
+  result.push(html.slice(start));
+  return result.join('<span class="mobile-break" aria-hidden="true"></span>');
+}
 export function renderBody(body, button='') {
   let result='', paragraph=[], list=null, inserted=false;
-  const flushParagraph=()=>{if(paragraph.length){result+='<p>'+paragraph.map(inlineText).join('<br>')+'</p>';paragraph=[];}};
+  const flushParagraph=()=>{
+    if (!paragraph.length) return;
+    const tags = paragraph.length===1 && /^#[^\s#]+(?:\s+#[^\s#]+)+$/.test(paragraph[0]);
+    result+=(tags?'<p class="article-tags">':'<p>')+paragraph.map(readableParagraph).join('<br>')+'</p>';
+    paragraph=[];
+  };
   const closeList=()=>{if(list){result+='</'+list+'>';list=null;}};
   for(const line of body.replace(/\r\n?/g,'\n').split('\n')) {
     if(!line.trim()){flushParagraph();closeList();continue;}
@@ -113,7 +142,7 @@ export function renderArticle(data, preview = false) {
   const actionStyles = data.layoutVersion >= 2 && (preview || data.actionStyle === 'raised') &&
     (button || paras.includes('class="article-inline-button"'))
     ? '<link rel="stylesheet" href="/assets/article-actions.css?v=1">' : '';
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="${preview?'noindex,nofollow':'index,follow'}"><title>${escape(data.title)}</title><meta name="description" content="${escape(data.description)}"><meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.description)}"><meta property="og:image" content="${base}${escape(thumbnail || '/assets/tvut-main-square-v2.jpg')}"><meta property="og:url" content="${escape(url)}"><link rel="alternate" type="application/rss+xml" title="티벗 새 글" href="/rss.xml"><link rel="canonical" href="${escape(url)}"><link rel="stylesheet" href="/review.css">${data.layoutVersion>=2?'<link rel="stylesheet" href="/assets/life-article.css?v=3">':''}${actionStyles}${preview?'':'<script defer src="/assets/site-analytics.js?v=2"></script>'}</head><body><header class="review-header"><div class="review-wrap review-header-inner"><a class="review-brand" href="/">티벗 퀴즈 안내</a><nav class="review-nav"><a href="/review/">전체 리뷰</a></nav></div></header><main class="review-main review-wrap"><article class="review-article${data.layoutVersion>=2?' life-article':''}${data.slug==='tvut-app-install-guide'?' article-animated-actions':''}">${preview?'<p>관리자 미리보기 · 공개되지 않은 내용이 포함될 수 있습니다.</p>':''}<h1>${escape(data.title)}</h1>${cover}${summary}${paras}${data.layoutVersion>=2?'':'<div class="review-actions"><a class="review-button" href="/">티벗 설치·가입 안내</a></div>'}</article></main><footer class="review-footer"><div class="review-wrap"><a href="/">티벗 안내로 돌아가기</a></div></footer></body></html>`;
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="${preview?'noindex,nofollow':'index,follow'}"><title>${escape(data.title)}</title><meta name="description" content="${escape(data.description)}"><meta property="og:title" content="${escape(data.title)}"><meta property="og:description" content="${escape(data.description)}"><meta property="og:image" content="${base}${escape(thumbnail || '/assets/tvut-main-square-v2.jpg')}"><meta property="og:url" content="${escape(url)}"><link rel="alternate" type="application/rss+xml" title="티벗 새 글" href="/rss.xml"><link rel="canonical" href="${escape(url)}"><link rel="stylesheet" href="/review.css">${data.layoutVersion>=2?'<link rel="stylesheet" href="/assets/life-article.css?v=4">':''}${actionStyles}${preview?'':'<script defer src="/assets/site-analytics.js?v=2"></script>'}</head><body><header class="review-header"><div class="review-wrap review-header-inner"><a class="review-brand" href="/">티벗 퀴즈 안내</a><nav class="review-nav"><a href="/review/">전체 리뷰</a></nav></div></header><main class="review-main review-wrap reading-page"><article class="review-article${data.layoutVersion>=2?' life-article':''}${data.slug==='tvut-app-install-guide'?' article-animated-actions':''}">${preview?'<p>관리자 미리보기 · 공개되지 않은 내용이 포함될 수 있습니다.</p>':''}<h1>${escape(data.title)}</h1>${cover}${summary}${paras}${data.layoutVersion>=2?'':'<div class="review-actions"><a class="review-button" href="/">티벗 설치·가입 안내</a></div>'}</article></main><footer class="review-footer"><div class="review-wrap"><a href="/">티벗 안내로 돌아가기</a></div></footer></body></html>`;
 }
 const articleCategories = [
   {id:'tvut',label:'티벗 설치·이용'}, {id:'amplaza',label:'아침마당'},
@@ -132,10 +161,56 @@ function articleCategory(article,slug) {
 export function renderArticleIndex(rows, requestedCategory = '') {
   const category = articleCategories.some(c=>c.id===requestedCategory) ? requestedCategory : '';
   const selected = articleCategories.find(c=>c.id===category);
-  const tabs = [{id:'',label:'전체'},...articleCategories].map(c=>`<a href="/review/notice/${c.id?'?category='+c.id:''}"${c.id===category?' aria-current="page"':''}>${escape(c.label)}</a>`).join('');
-  const articles = rows.flatMap(row=>{try{const article=JSON.parse(row.published);return [{...row,article}];}catch{return [];}});
-  const filtered = category ? articles.filter(row=>articleCategory(row.article,row.slug)===category) : articles;
-  const items = filtered.map(row=>`<li><a href="/review/notice/${escape(encodeURIComponent(row.slug))}/"><strong>${escape(row.article.title)}</strong><span>${escape(row.article.description)}</span><small>글 읽기 →</small></a></li>`).join('');
+  const articles = rows.flatMap(row=>{
+    try {
+      const article=JSON.parse(row.published);
+      if (!article?.title) return [];
+      return [{slug:row.slug, article, group:articleCategory(article,row.slug)}];
+    } catch { return []; }
+  });
+  const filtered = category ? articles.filter(row=>row.group===category) : articles;
+  const tabs = [{id:'',label:'전체'},...articleCategories].map(c=>{
+    const count=c.id ? articles.filter(row=>row.group===c.id).length : articles.length;
+    return `<a href="/review/notice/${c.id?'?category='+c.id:''}"${c.id===category?' aria-current="page"':''}>${escape(c.label)} <span>${count}</span></a>`;
+  }).join('');
+  const items = filtered.map(({slug,article,group},index)=>{
+    const label=articleCategories.find(c=>c.id===group)?.label || '방송 정보';
+    const image=isCover(article.thumbnail) ? article.thumbnail : '';
+    const cover=image
+      ? `<img src="${escape(image)}" width="640" height="360" alt="" decoding="async"${index===0?' fetchpriority="high"':index>1?' loading="lazy"':''}>`
+      : `<span class="cover-label">${escape(label)}</span>`;
+    return `<li class="topic-${group}">
+      <a class="story" href="/review/notice/${encodeURIComponent(slug)}/" aria-labelledby="title-${index}">
+        <div class="cover" aria-hidden="true">${cover}</div>
+        <div class="story-copy">
+          <span class="topic">${escape(label)}</span>
+          <h2 id="title-${index}"><strong>${escape(article.title)}</strong></h2>
+          <p>${escape(article.description)}</p>
+        </div>
+        <span class="story-arrow" aria-hidden="true"></span>
+      </a>
+    </li>`;
+  }).join('');
   const title = selected ? selected.label+' 정보 글' : '최신 티벗·방송 정보 글';
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)} | 티벗 퀴즈 안내</title><meta name="description" content="티벗과 방송 참여에 관한 최신 안내 글을 확인하세요."><link rel="alternate" type="application/rss+xml" title="티벗 새 글" href="/rss.xml"><link rel="canonical" href="${base}/review/notice/"><link rel="stylesheet" href="/review.css?v=article-categories-v1"><script defer src="/assets/site-analytics.js?v=2"></script></head><body><header class="review-header"><div class="review-wrap review-header-inner"><a class="review-brand" href="/">티벗 퀴즈 안내</a><nav class="review-nav" aria-label="안내 메뉴"><a href="/">티벗 설치·참여</a><a href="/review/">방송 리뷰</a></nav></div></header><main class="review-main review-wrap"><article class="review-article article-index"><p class="eyebrow">티벗과 방송 이야기</p><h1>${escape(title)}</h1><p class="article-index-intro">궁금한 주제를 선택해 발행된 정보 글을 확인하세요.</p><nav class="article-index-tabs" aria-label="정보 글 카테고리">${tabs}</nav>${items?'<ul class="article-index-list">'+items+'</ul>':'<p class="article-index-empty">'+(category?'이 카테고리에 발행된 글이 아직 없습니다.':'아직 발행된 글이 없습니다.')+'</p>'}<div class="review-actions"><a class="review-button" href="/">티벗 설치·퀴즈 참여 안내</a><a class="review-button secondary" href="/review/">방송 리뷰 허브</a></div></article></main></body></html>`;
+  const empty = category ? '이 카테고리에 발행된 글이 아직 없습니다.' : '아직 발행된 글이 없습니다.';
+  return `<!doctype html><html lang="ko"><head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>${escape(title)} | 티벗 퀴즈 안내</title>
+    <meta name="description" content="티벗과 방송 참여에 관한 최신 안내 글을 확인하세요.">
+    <link rel="alternate" type="application/rss+xml" title="티벗 새 글" href="/rss.xml">
+    <link rel="canonical" href="${base}/review/notice/">
+    <link rel="stylesheet" href="/assets/notice-list.css?v=1">
+    <script defer src="/assets/site-analytics.js?v=2"></script>
+  </head><body id="top">
+    <header><div class="wrap bar">
+      <a class="brand" href="/"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect x="1" y="4" width="30" height="23" rx="7" fill="currentColor"/><path d="M13 10.5 22 16l-9 5.5z" fill="white"/></svg>티벗 퀴즈 안내</a>
+      <a class="more" href="/review/">전체 리뷰 <span aria-hidden="true">→</span></a>
+    </div></header>
+    <main class="wrap">
+      <h1>${escape(title)}</h1>
+      <nav class="article-index-tabs" aria-label="정보 글 카테고리">${tabs}</nav>
+      ${items?'<ul class="article-index-list">'+items+'</ul>':'<div class="empty"><p>'+empty+'</p><a href="/review/notice/">전체 글 보기 →</a></div>'}
+      <footer><a href="/">티벗 설치·퀴즈 참여 안내</a><a href="/review/">방송 리뷰 허브</a><a href="#top">맨 위로 ↑</a></footer>
+    </main>
+  </body></html>`;
 }
