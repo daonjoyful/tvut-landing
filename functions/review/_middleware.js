@@ -4,6 +4,12 @@ import {permitted,getStaticExisting,fingerprint,applyChanges} from '../../script
 export async function onRequest(context) {
   const {request,env,next} = context;
   const url = new URL(request.url);
+  if (/^\/review\/amplaza\/2026-08-10(?:\/index\.html|\/)?$/.test(url.pathname)) {
+    return new Response(request.method === 'HEAD' ? null : '삭제된 게시글입니다.', {
+      status: 410,
+      headers: {'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex'}
+    });
+  }
   if (!permitted(url.pathname,entries) || !['GET','HEAD'].includes(request.method)) return next();
   const source = await next();
   if (url.searchParams.get('__editor_original') === '1') {
