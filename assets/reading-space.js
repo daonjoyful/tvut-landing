@@ -4,7 +4,10 @@
   if (!pane || !window.ResizeObserver) return;
   const selector = 'iframe, ins.adsbygoogle, [data-anchor-status], [data-anchor-shown]';
   const watched = new Set();
-  let frame = 0, reserved = 0, lastHeight = 0;
+  let frame = 0, reserved = 0, lastHeight = 0, usingPane = false, lastInset = 0;
+  // Mobile in-page ads follow document scrolling. A second scroll container
+  // can leave them stationary while the programme cards move behind them.
+  const mobile = window.matchMedia('(max-width: 1000px), (pointer: coarse)');
   const sizes = new ResizeObserver(schedule);
   function schedule() {
     if (!frame) frame = requestAnimationFrame(measure);
@@ -42,12 +45,23 @@
         space = Math.max(space, bottomSpace(el, height));
       }
     }
-    if (space === reserved && (!space || height === lastHeight)) return;
+    const usePane = space > 0 && !mobile.matches;
+    const inset = space && !usePane ? parseFloat(getComputedStyle(document.body).paddingBottom) || 0 : 0;
+    if (space === reserved && usePane === usingPane && inset === lastInset && (!space || height === lastHeight)) return;
+    lastInset = inset;
     lastHeight = height;
-    const offset = reserved ? pane.scrollTop : Math.max(0, window.scrollY - pane.offsetTop);
-    const wasOpen = reserved > 0;
+    const offset = usingPane ? pane.scrollTop : Math.max(0, window.scrollY - pane.offsetTop);
+    const wasOpen = usingPane;
+    usingPane = usePane;
     reserved = space;
-    if (space) {
+    if (space && !usePane) {
+      root.style.setProperty('--tvut-bottom-clearance', space + 'px');
+      root.style.setProperty('--tvut-existing-inset', inset + 'px');
+    } else {
+      root.style.removeProperty('--tvut-bottom-clearance');
+      root.style.removeProperty('--tvut-existing-inset');
+    }
+    if (usePane) {
       pane.style.setProperty('--reader-height', (height - space) + 'px');
       pane.classList.add('with-bottom-banner');
       pane.setAttribute('tabindex', '0');
@@ -55,7 +69,7 @@
         window.scrollTo(0, 0);
         pane.scrollTop = offset;
       }
-    } else {
+    } else if (wasOpen) {
       pane.classList.remove('with-bottom-banner');
       pane.removeAttribute('tabindex');
       pane.style.removeProperty('--reader-height');
@@ -81,6 +95,7 @@
     schedule();
   }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['class','style','data-anchor-status','data-anchor-shown']});
   window.addEventListener('resize', schedule);
+  mobile.addEventListener('change', schedule);
   window.addEventListener('pageshow', schedule);
   window.addEventListener('scroll', schedule, {passive:true});
   document.addEventListener('load', schedule, true);

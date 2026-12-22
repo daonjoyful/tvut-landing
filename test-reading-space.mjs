@@ -9,7 +9,8 @@ for (const path of ['', 'review/', ...['amplaza','reallive','whatever','sixhour'
   assert.match(html, /<body class="google-anno-skip">/);
   assert.equal(html.match(/data-full-width-responsive="false"/g)?.length,3);
   assert.equal(html.match(/data-ad-format="horizontal"/g)?.length,2);
-  assert.match(html,/reading-space\.css\?v=3/);
+  assert.match(html,/reading-space\.css\?v=4/);
+  assert.match(html,/reading-space\.js\?v=4/);
   assert.match(html, /<div id="tvut-reader"[^>]*>[\s\S]*<main[\s\S]*<\/footer><\/div>/);
   assert.match(html,/reading-space\.js/);
 }
@@ -31,14 +32,18 @@ const anchor={nodeType:1,isConnected:true,matches:()=>true,
 const pane={scrollTop:0,offsetTop:0,style:{
   setProperty:(_,s)=>{ limit=s; },removeProperty:()=>{limit=null;}
 },classList:{add(){},remove(){}},setAttribute(){},removeAttribute(){}};
+const vars=new Map();
+const mobile={matches:false,addEventListener(){}};
 const document={
-  elementsFromPoint:()=>[],getElementById:()=>pane,documentElement:{clientHeight:800},addEventListener(){},
+  elementsFromPoint:()=>[],getElementById:()=>pane,documentElement:{clientHeight:800,style:{
+    setProperty:(k,v)=>vars.set(k,v),removeProperty:k=>vars.delete(k)
+  }},addEventListener(){},
   body:{nodeType:1,matches:()=>false,querySelectorAll:()=>[anchor]}
 };
-const window={scrollY:480,scrollTo(_,y){this.scrollY=y;},addEventListener(){},ResizeObserver:true};
+const window={scrollY:480,scrollTo(_,y){this.scrollY=y;},addEventListener(){},ResizeObserver:true,matchMedia:()=>mobile};
 let position='static';
 runInNewContext(script,{document,window,innerWidth:320,
-  getComputedStyle:item=>({position:item===anchor||item.parentElement?position:"fixed"}),
+  getComputedStyle:item=>({position:item===anchor||item.parentElement?position:"fixed",paddingBottom:"115px"}),
   requestAnimationFrame:fn=>{tick=fn;return 1;},
   ResizeObserver:class {constructor(fn){resize=fn} observe(){} unobserve(){}},
   MutationObserver:class {constructor(fn){change=fn} observe(){}}
@@ -48,6 +53,21 @@ assert.equal(limit,undefined);
 position='fixed';
 change([]);tick();
 assert.equal(limit,'682px');
+mobile.matches=true;
+resize();tick();
+assert.equal(limit,null);
+assert.equal(window.scrollY,480);
+assert.equal(vars.get('--tvut-bottom-clearance'),'118px');
+assert.equal(vars.get('--tvut-existing-inset'),'115px');
+window.scrollY=760;
+position='static';
+change([]);tick();
+assert.equal(window.scrollY,760);
+assert.equal(vars.size,0);
+mobile.matches=false;
+position='fixed';
+window.scrollY=480;
+resize();tick();
 assert.equal(pane.scrollTop,480);
 pane.scrollTop=925;
 anchor.getBoundingClientRect=()=>({width:320,height:60,top:740,bottom:800,right:320,left:0});
