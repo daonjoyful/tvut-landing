@@ -1,5 +1,6 @@
 import {strict as assert} from 'node:assert';
-import {linkCatalog,appendRelated,eligibleRelated} from './scripts/admin-links.mjs';
+import {linkCatalog,appendRelated,appendSiteRelated,eligibleRelated} from './scripts/admin-links.mjs';
+import {readFileSync,existsSync} from 'node:fs';
 import {linksPage} from './scripts/admin-view.mjs';
 import {renderBody} from './scripts/admin-articles.mjs';
 const entries=[{url:'/review/notice/install/',title:'티벗 앱 설치 방법 안내'},{url:'/review/amplaza/',title:'아침마당 돌발퀴즈 참여 방법'}];
@@ -30,4 +31,32 @@ const dated=linkCatalog([],[],[{slug:'fresh',published:JSON.stringify({title:'�
 assert(linksPage(dated).includes('2026-11-16'));
 assert(linksPage(dated).includes('2025-07-04'));
 assert(linksPage(links).includes('미확인'));
+const catalog=JSON.parse(readFileSync('functions/admin/catalog.json','utf8'));
+const published=(slug,title)=>({slug,published:JSON.stringify({title,thumbnail:'/assets/article-covers/test.jpg'})});
+const live=[
+  published('amplaza-quiz-winner-check','티벗 당첨 확인 방법, 아침마당 퀴즈 당첨자 발표'),
+  published('amplaza-ars','아침마당 돌발퀴즈 참여 방법'),
+  published('tvut-quiz-participation-guide','티벗 퀴즈 참여 방법'),
+  published('tvut-app-install-guide','티벗 설치 방법'),
+  published('achim-madang-dream-stage-2026-11-11','아침마당 퀴즈 당첨'),
+  {slug:'not-public',draft:'아침마당 퀴즈',published:null}
+];
+const draft='안내\n\n## 자주 묻는 질문\n\n답변\n\n#티벗 #당첨확인';
+const attach=(body,title='아침마당 티벗 퀴즈 당첨 확인')=>appendSiteRelated(body,title,'amplaza-quiz-winner-check',catalog,live);
+const cards=attach(draft);
+assert.equal((renderBody(cards).match(/class="article-related-card"/g)||[]).length,3);
+assert(cards.includes('/amplaza-ars/') && cards.includes('/review/amplaza/'));
+assert(!/amplaza-quiz-winner-check|dream-stage|not-public|daonjoyful/.test(cards));
+assert(cards.indexOf('함께 보면 유용한 글')<cards.indexOf('## 자주 묻는 질문'));
+assert.equal(cards,attach(cards));
+assert(attach('본문\n\n#티벗').endsWith('\n\n#티벗'));
+assert(!attach('[참여](/review/notice/amplaza-ars/)').includes('|https://tvut.3678dairy.com/review/notice/amplaza-ars/'));
+assert.equal(attach(draft,'무관한 글'),draft);
+for(const entry of catalog){
+  const output=attach('본문',entry.title);
+  assert(output.includes('|https://tvut.3678dairy.com'+entry.url+'|'));
+  const cover=output.match(/\/assets\/review-[a-z-]+v\d+\.jpg/);
+  assert(cover && existsSync('.'+cover[0]));
+  if(entry.url==='/review/sixhour/')assert(!output.includes('tvut-quiz-participation-guide'));
+}
 console.log('related links: passed');

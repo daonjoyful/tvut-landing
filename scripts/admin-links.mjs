@@ -18,8 +18,53 @@ export function relatedLinks(title,slug,links){
   const words=(title.toLowerCase().match(/[가-힣a-z0-9]{2,}/g)||[]).filter(w=>!['티벗','tvut','바로가기','방법','참여','안내','오늘','방송','정보','아침마당','생생정보','무엇이든','물어보세요','내고향'].includes(w)&&!/^\d+$/.test(w));
   return links.filter(item=>{const text=(item.labels[0]||'').toLowerCase();return eligibleRelated(item)&&item.url!==origin+'/review/notice/'+slug+'/'&&category(text)===group&&text.length>=6&&words.some(w=>text.includes(w));}).sort((a,b)=>(a.type==='내부 글'?0:1)-(b.type==='내부 글'?0:1)).slice(0,3);
 }
+const programCovers = {
+  '/review/amplaza/': 'review-amplaza-square-v2.jpg',
+  '/review/reallive/': 'review-reallive-square-v2.jpg',
+  '/review/whatever/': 'review-whatever-square-v2.jpg',
+  '/review/sixhour/': 'review-sixhour-square-v1.jpg'
+};
+
+// Only the public program catalog and published article revisions are automatic targets.
+export function appendSiteRelated(body, title, slug, entries, articles) {
+  const group = category(title);
+  if (group === '기타') return body;
+  const guides = new Map();
+  const programs = [];
+  for (const item of linkCatalog([],entries,articles)) {
+    if (item.type !== '내부 글' || !eligibleRelated(item)) continue;
+    const url = new URL(item.url);
+    const path = url.pathname;
+    if (url.origin !== origin || path === '/review/notice/'+slug+'/' || body.includes(path)) continue;
+    const cover = programCovers[path];
+    if (cover && category(item.labels[0]) === group) {
+      programs.push({...item,thumbnail:origin+'/assets/'+cover});
+    } else if (!cover && item.thumbnail && new URL(item.thumbnail).origin === origin) {
+      guides.set(path,item);
+    }
+  }
+  const picks = [...relatedLinks(title,slug,[...guides.values()]),...programs];
+  if (group !== '6시 내고향' && /티벗|퀴즈|당첨|tvut/i.test(title)) {
+    for (const guide of ['tvut-quiz-participation-guide','tvut-app-install-guide','tvut-signup-login-guide']) {
+      const target = guides.get('/review/notice/'+guide+'/');
+      if (target && !picks.includes(target)) picks.push(target);
+    }
+  }
+  return insertCards(body,picks.slice(0,3));
+}
+
 export function appendRelated(body,title,slug,links){
   const picks=relatedLinks(title,slug,links.filter(item=>item.thumbnail&&!body.includes(item.url)&&!body.includes(new URL(item.url).pathname)));
-  if(!picks.length)return body;
-  return body.trimEnd()+'\n\n## 함께 보면 유용한 글\n\n'+picks.map(item=>'[관련글:'+item.labels[0].replace(/[\[\]|]/g,'')+'|'+item.url+'|'+item.thumbnail+']').join('\n');
+  return insertCards(body,picks);
+}
+
+function insertCards(body,picks) {
+  if (!picks.length || /^(?:#{2,3}\s+함께 보면 유용한 글|\[관련글:)/m.test(body)) return body;
+  const cards = picks.map(item=>'[관련글:'+item.labels[0].replace(/[\[\]|]/g,'')+'|'+item.url+'|'+item.thumbnail+']');
+  const section = '## 함께 보면 유용한 글\n\n'+cards.join('\n');
+  const at = body.search(/^(?:#{2,3}[ \t]+(?:자주 묻는 질문|FAQ)|#[^\s#])/im);
+  const before = at<0 ? body : body.slice(0,at);
+  const after = at<0 ? '' : body.slice(at);
+  const result = [before.trimEnd(),section,after].filter(Boolean).join('\n\n');
+  return result.length<=50000 ? result : body;
 }

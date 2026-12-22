@@ -2,7 +2,7 @@ import credential from './credential.json';
 import entries from './catalog.json';
 import staticLinks from './link-inventory.json';
 import relatedArticles from './related-articles.json';
-import {linkCatalog,appendRelated} from '../../scripts/admin-links.mjs';
+import {linkCatalog,appendSiteRelated} from '../../scripts/admin-links.mjs';
 import {linksPage} from '../../scripts/admin-view.mjs';
 import {generationHistoryPage} from '../../scripts/admin-view.mjs';
 import {recordGeneration,generationHistory,generationDetail,linkGeneration} from '../../scripts/admin-generation-history.mjs';
@@ -228,7 +228,7 @@ export async function onRequest({request,env}) {
       try {
         if(route === '/admin/article-save' && !form.get('old_slug')) {
           const body=form.get('body')||'';
-          form.set('body',appendRelated(body,form.get('title')||'',form.get('slug')||'',await allLinks(env)));
+          form.set('body',appendSiteRelated(body,form.get('title')||'',form.get('slug')||'',entries,await articleList(env.TVUT_ADMIN_DB)));
         }
         const slug = route === '/admin/article-save' ? await articleSave(env.TVUT_ADMIN_DB,form) : form.get('slug');
         if(route==='/admin/article-save'&&form.get('generation_id')){try{await linkGeneration(env.TVUT_ADMIN_DB,form.get('generation_id'),slug);}catch{return redirect('/admin/article?slug='+encodeURIComponent(slug)+'&link_error=1');}}
