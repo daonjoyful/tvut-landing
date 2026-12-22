@@ -2,12 +2,26 @@
 (() => {
   const pane = document.getElementById('tvut-reader');
   if (!pane || !window.ResizeObserver) return;
-  const selector = 'ins.adsbygoogle, ins[data-anchor-status], [data-anchor-shown], [id^="google_anchor_"]';
+  const selector = 'iframe, ins.adsbygoogle, [data-anchor-status], [data-anchor-shown]';
   const watched = new Set();
   let frame = 0, reserved = 0, lastHeight = 0;
   const sizes = new ResizeObserver(schedule);
   function schedule() {
     if (!frame) frame = requestAnimationFrame(measure);
+  }
+  // A banner may use a nested frame inside a zero-height fixed container.
+  // Use the visible rectangle, without inspecting or altering any frame content.
+  function bottomSpace(item, height) {
+    const rect = item.getBoundingClientRect();
+    if (rect.width < 80 || rect.height < 5 || rect.bottom < height - 38 ||
+        rect.top < height * .48 || rect.top >= height || rect.right <= 0 ||
+        rect.left >= innerWidth) return 0;
+    for (let node = item; node && node !== document.body; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (style.visibility === 'hidden' || style.opacity === '0') return 0;
+      if (style.position === 'fixed') return Math.ceil(height - rect.top) + 28;
+    }
+    return 0;
   }
   function measure() {
     frame = 0;
@@ -19,12 +33,14 @@
         watched.delete(item);
         continue;
       }
-      const style = getComputedStyle(item);
-      if (style.position !== 'fixed' || style.visibility === 'hidden' || style.opacity === '0') continue;
-      const box = item.getBoundingClientRect();
-      if (box.width < 80 || box.height < 5 || box.bottom < height - 8 ||
-          box.top < height * .48 || box.top >= height || box.right <= 0 || box.left >= innerWidth) continue;
-      space = Math.max(space, Math.ceil(height - box.top) + 28);
+      space = Math.max(space, bottomSpace(item, height));
+    }
+    // Account for banners with changing markup and CSS slide-in animations.
+    const root = document.documentElement;
+    for (const el of document.elementsFromPoint(root.clientWidth / 2, height - 12)) {
+      if (el !== pane && el !== root && el !== document.body) {
+        space = Math.max(space, bottomSpace(el, height));
+      }
     }
     if (space === reserved && (!space || height === lastHeight)) return;
     lastHeight = height;
@@ -66,6 +82,9 @@
   }).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['class','style','data-anchor-status','data-anchor-shown']});
   window.addEventListener('resize', schedule);
   window.addEventListener('pageshow', schedule);
+  window.addEventListener('scroll', schedule, {passive:true});
+  document.addEventListener('load', schedule, true);
+  document.addEventListener('animationend', schedule);
   document.addEventListener('transitionend', schedule);
   schedule();
 })();

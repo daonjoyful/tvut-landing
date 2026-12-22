@@ -18,13 +18,13 @@ const pane={scrollTop:0,offsetTop:0,style:{
   setProperty:(_,s)=>{ limit=s; },removeProperty:()=>{limit=null;}
 },classList:{add(){},remove(){}},setAttribute(){},removeAttribute(){}};
 const document={
-  getElementById:()=>pane,documentElement:{clientHeight:800},addEventListener(){},
+  elementsFromPoint:()=>[],getElementById:()=>pane,documentElement:{clientHeight:800},addEventListener(){},
   body:{nodeType:1,matches:()=>false,querySelectorAll:()=>[anchor]}
 };
 const window={scrollY:480,scrollTo(_,y){this.scrollY=y;},addEventListener(){},ResizeObserver:true};
 let position='static';
 runInNewContext(script,{document,window,innerWidth:320,
-  getComputedStyle:()=>({position}),
+  getComputedStyle:item=>({position:item===anchor||item.parentElement?position:"fixed"}),
   requestAnimationFrame:fn=>{tick=fn;return 1;},
   ResizeObserver:class {constructor(fn){resize=fn} observe(){} unobserve(){}},
   MutationObserver:class {constructor(fn){change=fn} observe(){}}
@@ -44,4 +44,9 @@ anchor.isConnected=false;
 change([]);tick();
 assert.equal(limit,null);
 assert.equal(window.scrollY,925);
+const nested={parentElement:{}, getBoundingClientRect:()=>({width:320,height:90,top:710,bottom:800,left:0,right:320})};
+position='relative';
+document.elementsFromPoint=()=>[nested];
+change([]);tick();
+assert.equal(limit,'682px');
 console.log('하단 앵커 표시, 높이 변경, 사라짐과 읽기 위치 복원 검사 통과');
