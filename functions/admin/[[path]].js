@@ -1,3 +1,5 @@
+import {getRevenue} from '../../scripts/admin-revenue.mjs';
+import {revenuePage} from '../../scripts/admin-view.mjs';
 import credential from './credential.json';
 import entries from './catalog.json';
 import staticLinks from './link-inventory.json';
@@ -289,7 +291,7 @@ export async function onRequest({request,env}) {
     return redirect('/admin/', sessionCookie(token, lifetime));
   }
   if (request.method !== 'GET' && request.method !== 'HEAD') return respond(null, 405, {Allow:'GET, HEAD, POST'});
-  if (!['/admin', '/admin/login', '/admin/posts', '/admin/history', '/admin/analytics', '/admin/password','/admin/seo','/admin/indexnow','/admin/indexing','/admin/article','/admin/article-preview','/admin/article-image','/admin/ai-usage','/admin/static-edit','/admin/static-preview','/admin/realtime-data','/admin/realtime-sources-data','/admin/inflows','/admin/inflows-data','/admin/writing-guide','/admin/writing-guide-download','/admin/links'].includes(route)) return respond('페이지를 찾을 수 없습니다.', 404);
+  if (!['/admin', '/admin/login', '/admin/posts', '/admin/history', '/admin/analytics', '/admin/revenue', '/admin/password','/admin/seo','/admin/indexnow','/admin/indexing','/admin/article','/admin/article-preview','/admin/article-image','/admin/ai-usage','/admin/static-edit','/admin/static-preview','/admin/realtime-data','/admin/realtime-sources-data','/admin/inflows','/admin/inflows-data','/admin/writing-guide','/admin/writing-guide-download','/admin/links'].includes(route)) return respond('페이지를 찾을 수 없습니다.', 404);
   let record;
   try { record = await currentCredential(env); }
   catch { return ['/admin/realtime-data','/admin/realtime-sources-data','/admin/inflows-data'].includes(route) ? jsonRespond({error:'관리자 인증 저장소에 연결할 수 없습니다.'},503) : respond('관리자 인증 저장소에 연결할 수 없습니다.',503); }
@@ -314,7 +316,7 @@ export async function onRequest({request,env}) {
     try { return jsonRespond(await readEvents(env.TVUT_ADMIN_DB,{source,path})); }
     catch { return jsonRespond({error:'유입 기록을 불러오지 못했습니다.'},503); }
   }
-  if (!authenticated && ['/admin/posts','/admin/history','/admin/analytics','/admin/password','/admin/seo','/admin/indexnow','/admin/indexing','/admin/article','/admin/article-preview','/admin/article-image','/admin/ai-usage','/admin/static-edit','/admin/static-preview','/admin/inflows','/admin/writing-guide','/admin/writing-guide-download','/admin/links'].includes(route)) return redirect('/admin/');
+  if (!authenticated && ['/admin/posts','/admin/history','/admin/analytics','/admin/revenue','/admin/password','/admin/seo','/admin/indexnow','/admin/indexing','/admin/article','/admin/article-preview','/admin/article-image','/admin/ai-usage','/admin/static-edit','/admin/static-preview','/admin/inflows','/admin/writing-guide','/admin/writing-guide-download','/admin/links'].includes(route)) return redirect('/admin/');
   if(route==='/admin/links') {try{return respond(linksPage(await allLinks(env)));}catch{return respond('링크 목록을 불러오지 못했습니다.',503);}}
   if(route==='/admin/article-image') {
     const id=url.searchParams.get('id')||'';
@@ -360,6 +362,12 @@ export async function onRequest({request,env}) {
     if (!allowedPath(path,all)) return respond(seoPage(all,'/',null,'목록에 있는 공개 페이지만 진단할 수 있습니다.'),400);
     try { return respond(seoPage(all,path,await diagnose(path,all))); }
     catch { return respond(seoPage(all,path,null,'페이지를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'),502); }
+  }
+  if (route === '/admin/revenue') {
+    try {
+      const reports=await getRevenue(env,await searchableEntries(env),url.searchParams.get('period'));
+      return respond(revenuePage(reports));
+    } catch { return respond(revenuePage(null),502); }
   }
   if (route === '/admin/analytics') {
     const period = url.searchParams.get('period') || '30days';

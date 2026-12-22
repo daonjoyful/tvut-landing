@@ -1,3 +1,4 @@
+import {periods as revenuePeriods} from './admin-revenue.mjs';
 import {trafficReport} from './admin-traffic.mjs';
 import {eligibleRelated,excludedLink} from './admin-links.mjs';
 const analytics = 'https://analytics.google.com/analytics/web/#/a383407073p562387220/reports/intelligenthome';
@@ -5,7 +6,7 @@ function escape(value) {
   return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 }
 function documentPage(title, body) {
-  return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/assets/tvut-admin.css?v=unified10">'+(title==='생성 이력'?'<link rel="stylesheet" href="/assets/history-styles.css?v=1">':'')+'<title>' + title + ' · 티벗 관리자</title></head><body>' + body + '</body></html>';
+  return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/assets/tvut-admin.css?v=unified10">'+(title==='애드센스 수익 분석'?'<link rel="stylesheet" href="/assets/tvut-revenue.css?v=1">':'')+(title==='생성 이력'?'<link rel="stylesheet" href="/assets/history-styles.css?v=1">':'')+'<title>' + title + ' · 티벗 관리자</title></head><body>' + body + '</body></html>';
 }
 export function loginPage(failed, changed = false) {
   return documentPage('로그인', `<main class="login"><section class="login-card"><div class="brand"><i aria-hidden="true">티</i>티벗 운영</div>
@@ -18,7 +19,7 @@ export function loginPage(failed, changed = false) {
 function workspace(title, content) {
   return documentPage(title, `<div class="workspace"><aside><div class="brand"><i aria-hidden="true">티</i>티벗 관리자</div><nav aria-label="관리 메뉴">
     <a href="/admin/" ${title === '대시보드' ? 'aria-current="page"' : ''}>대시보드</a><a href="/admin/posts" ${title === '게시글' ? 'aria-current="page"' : ''}>게시글</a><a href="/admin/article" ${title === '새 글 작성' ? 'aria-current="page"' : ''}>원고 작성</a>
-    <a href="/admin/links" ${title === '링크 목록' ? 'aria-current="page"' : ''}>링크 목록</a><a href="/admin/history" ${title === '생성 이력' ? 'aria-current="page"' : ''}>생성 이력</a><a href="/admin/writing-guide" ${title === '작성 지침' ? 'aria-current="page"' : ''}>작성 지침</a><a href="/admin/ai-usage" ${title === 'AI 사용량' ? 'aria-current="page"' : ''}>AI 사용량</a><a href="/admin/analytics" ${title === '방문 통계' ? 'aria-current="page"' : ''}>방문 통계</a><a href="/admin/inflows" ${title === '개별 유입 기록' ? 'aria-current="page"' : ''}>개별 유입 기록</a><a href="/admin/seo" ${title === 'SEO 진단' ? 'aria-current="page"' : ''}>SEO 진단</a><a href="/admin/indexing?engine=naver" ${title === '네이버 색인' ? 'aria-current="page"' : ''}>네이버 색인</a><a href="/admin/indexing?engine=google" ${title === '구글 색인' ? 'aria-current="page"' : ''}>구글 색인</a><a href="/admin/indexing?engine=bing" ${title === '빙 색인' ? 'aria-current="page"' : ''}>빙 색인</a><a href="/admin/indexnow" ${title === 'IndexNow' ? 'aria-current="page"' : ''}>IndexNow</a><a href="/admin/password" ${title === '비밀번호 변경' ? 'aria-current="page"' : ''}>비밀번호 변경</a></nav></aside><div><header><span>티벗 사이트 관리</span><div>
+    <a href="/admin/links" ${title === '링크 목록' ? 'aria-current="page"' : ''}>링크 목록</a><a href="/admin/history" ${title === '생성 이력' ? 'aria-current="page"' : ''}>생성 이력</a><a href="/admin/writing-guide" ${title === '작성 지침' ? 'aria-current="page"' : ''}>작성 지침</a><a href="/admin/ai-usage" ${title === 'AI 사용량' ? 'aria-current="page"' : ''}>AI 사용량</a><a href="/admin/analytics" ${title === '방문 통계' ? 'aria-current="page"' : ''}>방문 통계</a><a href="/admin/revenue" ${title === '애드센스 수익 분석' ? 'aria-current="page"' : ''}>애드센스 수익 분석</a><a href="/admin/inflows" ${title === '개별 유입 기록' ? 'aria-current="page"' : ''}>개별 유입 기록</a><a href="/admin/seo" ${title === 'SEO 진단' ? 'aria-current="page"' : ''}>SEO 진단</a><a href="/admin/indexing?engine=naver" ${title === '네이버 색인' ? 'aria-current="page"' : ''}>네이버 색인</a><a href="/admin/indexing?engine=google" ${title === '구글 색인' ? 'aria-current="page"' : ''}>구글 색인</a><a href="/admin/indexing?engine=bing" ${title === '빙 색인' ? 'aria-current="page"' : ''}>빙 색인</a><a href="/admin/indexnow" ${title === 'IndexNow' ? 'aria-current="page"' : ''}>IndexNow</a><a href="/admin/password" ${title === '비밀번호 변경' ? 'aria-current="page"' : ''}>비밀번호 변경</a></nav></aside><div><header><span>티벗 사이트 관리</span><div>
     <a href="/" target="_blank" rel="noopener">사이트 보기 ↗</a><form method="post" action="/admin/logout"><button>로그아웃</button></form></div></header>
     <main class="content"><h1>${title}</h1>${content}</main></div></div>`);
 }
@@ -177,3 +178,54 @@ export function analyticsPage(reports, selected, error='', search=null, searchEr
   <section class="panel"><h2>Google 자연검색어와 도착 페이지</h2><form method="get" action="/admin/analytics" class="search"><input type="hidden" name="period" value="${escape(periods[selected] ? selected : '30days')}"><label for="query">검색어 또는 페이지 찾기</label><div><input type="search" id="query" name="q" value="${escape(filter)}" maxlength="150" placeholder="검색어 또는 페이지 주소"><button class="primary">검색</button></div></form>${searchError ? '<p>'+escape(searchError)+'</p>' : search === null ? '<p>Google 검색 실적 연결이 필요합니다.</p>' : filteredSearch.length ? '<div class="table-wrap"><table><thead><tr><th>검색어</th><th>도착 페이지</th><th>클릭</th><th>노출</th></tr></thead><tbody>'+filteredSearch.map(row=>'<tr><td>'+escape(row.term)+'</td><td>'+escape(row.page)+'</td><td>'+Number(row.clicks).toLocaleString('ko-KR')+'</td><td>'+Number(row.impressions).toLocaleString('ko-KR')+'</td></tr>').join('')+'</tbody></table></div>' : '<p>선택한 기간과 검색 조건에 제공된 검색 실적이 없습니다.</p>'}<p>Google Search Console 자료는 미국 태평양 시간을 기준으로 하며 집계에 시간이 걸립니다. 일부 검색어가 제공되지 않을 수 있고, 네이버 검색어는 별도 자료가 필요합니다.</p></section>`);
 }
 
+
+export function revenuePage(report) {
+  const title='애드센스 수익 분석';
+  if (!report) return workspace(title,'<section class="panel"><p role="alert">공개 글 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p></section>');
+  const {range,site,rows}=report;
+  const money=x=>x==null?'—':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(x);
+  const fmt=x=>x==null?'—':x.toLocaleString('ko-KR');
+  const tabs=Object.entries(revenuePeriods).map(([key,label])=>`<a class="period ${key===range.key?'active':''}" href="/admin/revenue?period=${key}" ${key===range.key?'aria-current="page"':''}>${label}</a>`).join('');
+  const cards=[['예상 수입',money(site?.earnings)],['광고 페이지뷰',fmt(site?.adViews)],['페이지 RPM',money(site?.rpm)],['광고 노출',fmt(site?.impressions)],['광고 클릭',fmt(site?.clicks)]];
+  const articleCount=rows.filter(r=>r.article).length;
+  const reported=rows.filter(r=>r.article && r.earnings!=null).length;
+  const gaFallback=rows.some(r=>r.earnings==null && r.gaRevenue!=null);
+  const rowHTML=rows.sort((a,b)=>(b.views??0)-(a.views??0)||a.title.localeCompare(b.title,'ko')).map(row=>{
+    const source=row.earnings!=null?'AdSense':row.gaRevenue!=null?'GA4':'';
+    const amount=row.earnings??row.gaRevenue;
+    const metric=(label,key,value,shown)=>`<td data-label="${label}" data-key="${key}" data-value="${value??''}">${shown}</td>`;
+    return `<tr data-kind="${row.article?'article':'guide'}">
+      <td><a href="${escape(row.path)}" rel="noopener noreferrer" target="_blank">${escape(row.title)} ↗</a><small>${row.article?'게시글':'홈·안내'} · ${escape(row.path)}</small></td>
+      ${metric('조회수','views',row.views,fmt(row.views))}
+      ${metric('유입 세션','sessions',row.sessions,fmt(row.sessions))}
+      ${metric('예상 수입','earnings',amount,source?'<b>'+money(amount)+'</b><small>'+source+'</small>':'<span class="rev-muted">'+(report.pageError?'조회 오류':'미제공')+'</span>')}
+      ${metric('광고 노출','impressions',row.impressions,fmt(row.impressions))}
+      ${metric('광고 클릭','clicks',row.clicks,fmt(row.clicks))}
+      ${metric('페이지 RPM','rpm',row.rpm,money(row.rpm))}
+    </tr>`;
+  }).join('');
+  const messages=[
+    report.siteError?'애드센스 사이트 합계를 불러오지 못했습니다.':!site?'이 기간에 제공된 사이트 합계가 없습니다.':'',
+    report.pageError?'애드센스 URL 보고서를 불러오지 못했습니다.':'',
+    report.gaError?'GA4 조회수와 유입 세션을 불러오지 못했습니다.':''
+  ].filter(Boolean);
+  return workspace(title,`<div class="rev">
+    <div class="rev-top"><div class="periods">${tabs}</div><a class="rev-refresh" href="/admin/revenue?period=${range.key}">다시 조회 ↻</a></div>
+    <p class="rev-date">${range.startDate} ~ ${range.endDate} · 한국 시간 · 미국 달러 (USD) · 최근 N일은 어제까지</p>
+    ${messages.length?'<p class="rev-warning" role="alert">'+messages.join(' ')+'</p>':''}
+    <section class="rev-stats" aria-label="티벗 사이트 전체 애드센스 실적">${cards.map(([label,value])=>'<div><span>'+label+'</span><strong>'+value+'</strong></div>').join('')}</section>
+    <section class="panel rev-panel">
+      <div class="rev-top"><h2>게시글별 유입과 수익</h2><span class="rev-count" id="rev-count" role="status">전체 ${rows.length}개</span></div>
+      <p class="rev-note">${report.pageError?'URL 보고서 조회 오류':('공개 글 '+articleCount+'개 중 '+reported+'개에 애드센스 수입 표시')} · Google은 노출 기준을 충족한 URL만 제공합니다. <b>미제공</b>은 수입 0달러와 다릅니다.</p>
+      <div class="rev-controls" hidden>
+        <label>표시 대상<select id="rev-kind"><option value="all">전체 페이지</option><option value="article">정보성 게시글</option><option value="guide">홈·방송 안내·목록</option></select></label>
+        <label>제목 또는 주소<input id="rev-search" type="search" placeholder="예) 6시 내고향" maxlength="120"></label>
+        <label>정렬<select id="rev-sort"><option value="views">조회수순</option><option value="sessions">유입 세션순</option><option value="earnings">예상 수입순</option><option value="rpm">페이지 RPM순</option><option value="clicks">광고 클릭순</option><option value="impressions">광고 노출순</option></select></label>
+      </div>
+      <div class="table-wrap"><table aria-label="게시글과 안내 페이지별 실적"><thead><tr><th>페이지</th><th>조회수</th><th>유입 세션</th><th>예상 수입</th><th>광고 노출</th><th>광고 클릭</th><th>페이지 RPM</th></tr></thead><tbody id="rev-list">${rowHTML}</tbody></table></div>
+      <p id="rev-empty" hidden>조건에 맞는 페이지가 없습니다.</p>
+      <div class="rev-info"><p>GA4 조회수는 해당 페이지를 본 횟수이며 유입 세션은 그 페이지에서 시작한 방문 수입니다. 내부 이동도 조회수에 포함됩니다.</p>
+      <p>상단은 티벗 도메인 전체, 표는 현재 공개된 게시글과 안내 페이지 기준입니다. 페이지 RPM은 애드센스 페이지뷰 1,000회당 예상 수입입니다. URL별 미제공분은 배분하지 않습니다.</p>
+      <p>${gaFallback?'GA4로 표시된 금액은 애드센스 URL 수입 대신 확인된 GA4 광고 수익입니다. 두 출처의 수익을 합산하지 않습니다. ':''}오늘 수치는 집계 중이며 보고서에 반영되기까지 시간이 걸릴 수 있습니다. <a href="/admin/analytics">방문 통계 보기 →</a></p></div>
+    </section></div><script src="/assets/tvut-revenue.js?v=1" defer></script>`);
+}
